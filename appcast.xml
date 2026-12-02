@@ -3,6 +3,67 @@
     <channel>
         <title>Lumen</title>
         <item>
+            <title>0.3.6</title>
+            <pubDate>Wed, 02 Dec 2026 20:39:50 +0800</pubDate>
+            <link>https://github.com/wangwanjie/Lumen/releases/tag/v0.3.6</link>
+            <sparkle:version>11</sparkle:version>
+            <sparkle:shortVersionString>0.3.6</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://github.com/wangwanjie/Lumen/releases/download/v0.3.6/Lumen_v0.3.6_arm64.dmg" length="19505294" type="application/octet-stream" sparkle:edSignature="oiYsh7ECk/QjDgjCtY8meUWZ73TIClB1U/OxW4TwBnykOwEFLEv6ISlJzzgNKXe+aSFngnqMkSnMprkJLfOmAg==" />
+            <description>&lt;h2&gt;Lumen 0.3.6&lt;/h2&gt;
+&lt;h3&gt;事件追踪与可交互区域&lt;/h3&gt;
+&lt;ul&gt;&lt;li&gt;底部新增“事件”面板（⌃⌘J）：开始捕获后，在 App 上的每次真实触摸（macOS 为鼠标与滚轮、tvOS 为遥控器按键）逐条列出接收视图、命中路径、响应链与手势状态变化；可选记录拖动与滚动、显示系统私有手势。捕获默认关闭，停止或断开连接后 App 自动卸载钩子&lt;/li&gt;&lt;li&gt;画布悬浮工具条新增“可交互区域”开关：叠加整页的可点区域（控件、手势、可编辑文本、SwiftUI 可点视图），按扩大的热区、`contentShape` 与父视图裁剪计算，小于最小触控尺寸的标红；审计的“触控区域过小”改用同一套几何&lt;/li&gt;&lt;li&gt;命令行新增 `lumen events --watch`；MCP 新增 `lumen_capture_events` 与 `lumen_interaction_regions`&lt;/li&gt;&lt;/ul&gt;
+&lt;h3&gt;快照对比&lt;/h3&gt;
+&lt;ul&gt;&lt;li&gt;选择 `.lumen`、`.lookin` 或 `.viewhierarchy` 归档，或把当前层级、时间轴中的修订设为基线，之后的层级持续与它比较&lt;/li&gt;&lt;li&gt;大纲显示新增、删除、变化徽标；画布按差异着色，被删除的节点以虚线轮廓显示；底部“对比”面板列出差异，可跳转、复制为文本、忽略只有绘制内容不同的变化&lt;/li&gt;&lt;/ul&gt;
+&lt;h3&gt;打开更多层级文件&lt;/h3&gt;
+&lt;ul&gt;&lt;li&gt;可直接打开 `.lookin` 与 Xcode Debug View Hierarchy 导出的 `.viewhierarchy` 文件（打开面板、拖入、Finder 双击），转成 Lumen 快照离线查看&lt;/li&gt;&lt;li&gt;打开大文件时显示进度浮层，可按 Esc 取消；正在实时查看 App 时拖入文件先确认再替换&lt;/li&gt;&lt;li&gt;归档中出现的类按白名单检查，只映射到只读数据模型，不实例化文件指定的类&lt;/li&gt;&lt;/ul&gt;
+&lt;h3&gt;属性检查器&lt;/h3&gt;
+&lt;ul&gt;&lt;li&gt;UIKit：补充 UIView、UILabel、UIButton、UITextField、UIScrollView 等属性，新增 UITraitCollection、UITextView、各类系统控件、表格与集合视图及其单元格、FlowLayout、导航栏 / 标签栏 / 工具栏 / 搜索栏分组&lt;/li&gt;&lt;li&gt;CALayer：transform、maskedCorners、cornerCurve、光栅化等属性，以及形状、渐变、文本图层等子类分组；布局参考线显示引用它的约束，新增键盘参考线分组&lt;/li&gt;&lt;li&gt;AppKit：新增 NSTextView、NSTableView、NSOutlineView、NSCollectionView、各类控件与 Liquid Glass 视图等 20 多个分组&lt;/li&gt;&lt;li&gt;常用且能安全写入的属性可直接修改，越界或会让系统抛异常的值一律拒绝&lt;/li&gt;&lt;/ul&gt;
+&lt;h3&gt;主窗口推断&lt;/h3&gt;
+&lt;ul&gt;&lt;li&gt;App 有调试工具窗口、悬浮球、覆盖层等多个窗口时，按主窗口声明、可见性、窗口层级与内容推断主窗口；目标卡片预览、层级默认展开、参考图、MCP 截图与 hit-test 统一使用&lt;/li&gt;&lt;/ul&gt;
+&lt;h3&gt;画布与客户端&lt;/h3&gt;
+&lt;ul&gt;&lt;li&gt;3D 透视距离随层栈深度自适应，深层栈前排不再被裁掉；拾取按遮罩链与圆角判断，不再选中被裁掉的子节点&lt;/li&gt;&lt;li&gt;拖时间轴不再全量重新解码纹理；图集扩页不再在主线程等待 GPU；拖入参考图后台解码&lt;/li&gt;&lt;li&gt;约束行可复制并跳转到另一端节点；节点右键可复制子树为缩进文本；复制属性值使用全精度&lt;/li&gt;&lt;li&gt;控制台满 500 条后继续显示新内容；主窗口关闭后可从 Dock 或窗口菜单重新打开；连接中也能 ⌘. 断开&lt;/li&gt;&lt;li&gt;检查器数值框按 Esc 或未改动时不再提交近似值；步进器不再夹断大数值；枚举下拉不再显示错项&lt;/li&gt;&lt;/ul&gt;
+&lt;h3&gt;采集端稳定性&lt;/h3&gt;
+&lt;ul&gt;&lt;li&gt;修复宿主把 UIColor 当 CGColor 赋给 layer 颜色属性时单层渲染崩溃&lt;/li&gt;&lt;li&gt;最后一个会话断开时还原外观覆盖；方法调用的对象参数做类型校验，禁止 copy 族与可变参数方法调用&lt;/li&gt;&lt;li&gt;stdout / stderr 采集：超长无换行输出分段、`\r` 视为行结束、写原 fd 遇 EAGAIN 等待；os_log 轮询分批与退避&lt;/li&gt;&lt;li&gt;协议枚举遇到未知取值时向前兼容；MCP 单次超时只让当前请求失败；USBMux 畸形广播不再结束设备订阅&lt;/li&gt;&lt;/ul&gt;
+&lt;h3&gt;安全加固&lt;/h3&gt;
+&lt;ul&gt;&lt;li&gt;打开 `.viewhierarchy` 时，图层归档里的类名提示（classhints）同样按白名单检查，不再可借此实例化白名单外的类&lt;/li&gt;&lt;li&gt;打开外部文件只读取普通文件：包内指向设备文件的符号链接或命名管道不再导致内存无限增长或卡住&lt;/li&gt;&lt;li&gt;`.lookin` 中共享、成环的节点引用每项只转换一次；嵌套数组、共享文本与图片的展开量与纹理总量都有上限，构造的小文件无法放大成数 GB 数据&lt;/li&gt;&lt;li&gt;焦点在密码框时，事件追踪不记录硬件键盘按键&lt;/li&gt;&lt;li&gt;修复 App 推送异常的丢弃计数导致 MCP 进程退出、开始与停止捕获并发后收不到事件的问题&lt;/li&gt;&lt;li&gt;宿主把 UIScrollView 的最小缩放设得比最大缩放大时，修改 zoomScale 返回错误，不再让宿主崩溃&lt;/li&gt;&lt;/ul&gt;
+&lt;h3&gt;性能&lt;/h3&gt;
+&lt;ul&gt;&lt;li&gt;导入 `.lookin` / `.viewhierarchy`：同一份截图只转码一次并多线程转码，122MB 的真实文件从 14.7 秒降到 3.5 秒&lt;/li&gt;&lt;li&gt;快照对比的结构匹配降为线性，4 万节点的层级比较耗时减半，深层基线不再占用大量内存&lt;/li&gt;&lt;li&gt;事件追踪中被限流丢弃的拖动事件不再预先计算命中路径与响应链，宿主主线程开销约降为四分之一&lt;/li&gt;&lt;li&gt;事件面板标题复用时间格式化器&lt;/li&gt;&lt;/ul&gt;
+&lt;h3&gt;其他修复&lt;/h3&gt;
+&lt;ul&gt;&lt;li&gt;正在实时查看 App 时打开快照，大纲按主窗口默认展开、画布复位到完整显示（此前只剩折叠的根节点，画布空白）&lt;/li&gt;&lt;li&gt;打开 `.lookin` / `.viewhierarchy` 时读取 key window 与窗口层级，主窗口推断不再误选悬浮球等高层级窗口&lt;/li&gt;&lt;li&gt;`lumen events --verbose` 生效；MCP 重新 start 捕获时新的 include_moves 选项会下发给 App&lt;/li&gt;&lt;li&gt;LumenLite 新增 `sdkVersion` 类属性，Swift 中可用 `LumenLite.sdkVersion` 读取库版本号（`version` 与 NSObject 的同名方法冲突，Swift 里无法访问）&lt;/li&gt;&lt;/ul&gt;</description>
+        </item>
+        <item>
+            <title>0.3.6</title>
+            <pubDate>Wed, 02 Dec 2026 20:39:53 +0800</pubDate>
+            <link>https://github.com/wangwanjie/Lumen/releases/tag/v0.3.6</link>
+            <sparkle:version>11</sparkle:version>
+            <sparkle:shortVersionString>0.3.6</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://github.com/wangwanjie/Lumen/releases/download/v0.3.6/Lumen_v0.3.6_x86_64.dmg" length="20201960" type="application/octet-stream" sparkle:edSignature="A7tHiypaRivYea/tNxZC14/6G2WfL3/ER5hNtWSNvgsMRAa7Zk5prU2cp1OwVhBEeGHMA3I+8wdIdxQ2nNk0Bw==" />
+            <description>&lt;h2&gt;Lumen 0.3.6&lt;/h2&gt;
+&lt;h3&gt;事件追踪与可交互区域&lt;/h3&gt;
+&lt;ul&gt;&lt;li&gt;底部新增“事件”面板（⌃⌘J）：开始捕获后，在 App 上的每次真实触摸（macOS 为鼠标与滚轮、tvOS 为遥控器按键）逐条列出接收视图、命中路径、响应链与手势状态变化；可选记录拖动与滚动、显示系统私有手势。捕获默认关闭，停止或断开连接后 App 自动卸载钩子&lt;/li&gt;&lt;li&gt;画布悬浮工具条新增“可交互区域”开关：叠加整页的可点区域（控件、手势、可编辑文本、SwiftUI 可点视图），按扩大的热区、`contentShape` 与父视图裁剪计算，小于最小触控尺寸的标红；审计的“触控区域过小”改用同一套几何&lt;/li&gt;&lt;li&gt;命令行新增 `lumen events --watch`；MCP 新增 `lumen_capture_events` 与 `lumen_interaction_regions`&lt;/li&gt;&lt;/ul&gt;
+&lt;h3&gt;快照对比&lt;/h3&gt;
+&lt;ul&gt;&lt;li&gt;选择 `.lumen`、`.lookin` 或 `.viewhierarchy` 归档，或把当前层级、时间轴中的修订设为基线，之后的层级持续与它比较&lt;/li&gt;&lt;li&gt;大纲显示新增、删除、变化徽标；画布按差异着色，被删除的节点以虚线轮廓显示；底部“对比”面板列出差异，可跳转、复制为文本、忽略只有绘制内容不同的变化&lt;/li&gt;&lt;/ul&gt;
+&lt;h3&gt;打开更多层级文件&lt;/h3&gt;
+&lt;ul&gt;&lt;li&gt;可直接打开 `.lookin` 与 Xcode Debug View Hierarchy 导出的 `.viewhierarchy` 文件（打开面板、拖入、Finder 双击），转成 Lumen 快照离线查看&lt;/li&gt;&lt;li&gt;打开大文件时显示进度浮层，可按 Esc 取消；正在实时查看 App 时拖入文件先确认再替换&lt;/li&gt;&lt;li&gt;归档中出现的类按白名单检查，只映射到只读数据模型，不实例化文件指定的类&lt;/li&gt;&lt;/ul&gt;
+&lt;h3&gt;属性检查器&lt;/h3&gt;
+&lt;ul&gt;&lt;li&gt;UIKit：补充 UIView、UILabel、UIButton、UITextField、UIScrollView 等属性，新增 UITraitCollection、UITextView、各类系统控件、表格与集合视图及其单元格、FlowLayout、导航栏 / 标签栏 / 工具栏 / 搜索栏分组&lt;/li&gt;&lt;li&gt;CALayer：transform、maskedCorners、cornerCurve、光栅化等属性，以及形状、渐变、文本图层等子类分组；布局参考线显示引用它的约束，新增键盘参考线分组&lt;/li&gt;&lt;li&gt;AppKit：新增 NSTextView、NSTableView、NSOutlineView、NSCollectionView、各类控件与 Liquid Glass 视图等 20 多个分组&lt;/li&gt;&lt;li&gt;常用且能安全写入的属性可直接修改，越界或会让系统抛异常的值一律拒绝&lt;/li&gt;&lt;/ul&gt;
+&lt;h3&gt;主窗口推断&lt;/h3&gt;
+&lt;ul&gt;&lt;li&gt;App 有调试工具窗口、悬浮球、覆盖层等多个窗口时，按主窗口声明、可见性、窗口层级与内容推断主窗口；目标卡片预览、层级默认展开、参考图、MCP 截图与 hit-test 统一使用&lt;/li&gt;&lt;/ul&gt;
+&lt;h3&gt;画布与客户端&lt;/h3&gt;
+&lt;ul&gt;&lt;li&gt;3D 透视距离随层栈深度自适应，深层栈前排不再被裁掉；拾取按遮罩链与圆角判断，不再选中被裁掉的子节点&lt;/li&gt;&lt;li&gt;拖时间轴不再全量重新解码纹理；图集扩页不再在主线程等待 GPU；拖入参考图后台解码&lt;/li&gt;&lt;li&gt;约束行可复制并跳转到另一端节点；节点右键可复制子树为缩进文本；复制属性值使用全精度&lt;/li&gt;&lt;li&gt;控制台满 500 条后继续显示新内容；主窗口关闭后可从 Dock 或窗口菜单重新打开；连接中也能 ⌘. 断开&lt;/li&gt;&lt;li&gt;检查器数值框按 Esc 或未改动时不再提交近似值；步进器不再夹断大数值；枚举下拉不再显示错项&lt;/li&gt;&lt;/ul&gt;
+&lt;h3&gt;采集端稳定性&lt;/h3&gt;
+&lt;ul&gt;&lt;li&gt;修复宿主把 UIColor 当 CGColor 赋给 layer 颜色属性时单层渲染崩溃&lt;/li&gt;&lt;li&gt;最后一个会话断开时还原外观覆盖；方法调用的对象参数做类型校验，禁止 copy 族与可变参数方法调用&lt;/li&gt;&lt;li&gt;stdout / stderr 采集：超长无换行输出分段、`\r` 视为行结束、写原 fd 遇 EAGAIN 等待；os_log 轮询分批与退避&lt;/li&gt;&lt;li&gt;协议枚举遇到未知取值时向前兼容；MCP 单次超时只让当前请求失败；USBMux 畸形广播不再结束设备订阅&lt;/li&gt;&lt;/ul&gt;
+&lt;h3&gt;安全加固&lt;/h3&gt;
+&lt;ul&gt;&lt;li&gt;打开 `.viewhierarchy` 时，图层归档里的类名提示（classhints）同样按白名单检查，不再可借此实例化白名单外的类&lt;/li&gt;&lt;li&gt;打开外部文件只读取普通文件：包内指向设备文件的符号链接或命名管道不再导致内存无限增长或卡住&lt;/li&gt;&lt;li&gt;`.lookin` 中共享、成环的节点引用每项只转换一次；嵌套数组、共享文本与图片的展开量与纹理总量都有上限，构造的小文件无法放大成数 GB 数据&lt;/li&gt;&lt;li&gt;焦点在密码框时，事件追踪不记录硬件键盘按键&lt;/li&gt;&lt;li&gt;修复 App 推送异常的丢弃计数导致 MCP 进程退出、开始与停止捕获并发后收不到事件的问题&lt;/li&gt;&lt;li&gt;宿主把 UIScrollView 的最小缩放设得比最大缩放大时，修改 zoomScale 返回错误，不再让宿主崩溃&lt;/li&gt;&lt;/ul&gt;
+&lt;h3&gt;性能&lt;/h3&gt;
+&lt;ul&gt;&lt;li&gt;导入 `.lookin` / `.viewhierarchy`：同一份截图只转码一次并多线程转码，122MB 的真实文件从 14.7 秒降到 3.5 秒&lt;/li&gt;&lt;li&gt;快照对比的结构匹配降为线性，4 万节点的层级比较耗时减半，深层基线不再占用大量内存&lt;/li&gt;&lt;li&gt;事件追踪中被限流丢弃的拖动事件不再预先计算命中路径与响应链，宿主主线程开销约降为四分之一&lt;/li&gt;&lt;li&gt;事件面板标题复用时间格式化器&lt;/li&gt;&lt;/ul&gt;
+&lt;h3&gt;其他修复&lt;/h3&gt;
+&lt;ul&gt;&lt;li&gt;正在实时查看 App 时打开快照，大纲按主窗口默认展开、画布复位到完整显示（此前只剩折叠的根节点，画布空白）&lt;/li&gt;&lt;li&gt;打开 `.lookin` / `.viewhierarchy` 时读取 key window 与窗口层级，主窗口推断不再误选悬浮球等高层级窗口&lt;/li&gt;&lt;li&gt;`lumen events --verbose` 生效；MCP 重新 start 捕获时新的 include_moves 选项会下发给 App&lt;/li&gt;&lt;li&gt;LumenLite 新增 `sdkVersion` 类属性，Swift 中可用 `LumenLite.sdkVersion` 读取库版本号（`version` 与 NSObject 的同名方法冲突，Swift 里无法访问）&lt;/li&gt;&lt;/ul&gt;</description>
+        </item>
+        <item>
             <title>0.3.5</title>
             <pubDate>Fri, 27 Nov 2026 15:22:44 +0800</pubDate>
             <link>https://github.com/wangwanjie/Lumen/releases/tag/v0.3.5</link>
