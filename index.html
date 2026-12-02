@@ -1467,7 +1467,7 @@
       align-items: center;
       margin-top: 64px;
     }
-    #new .release-head, #v030a .release-head {
+    #new .release-head, #v034 .release-head, #v030a .release-head {
       max-width: none;
     }
     .release-head + .hl-row {
@@ -2824,7 +2824,7 @@
         <li>macOS 14 及以上</li>
         <li>Apple 公证</li>
         <li>内置自动更新</li>
-        <li><a class="mono" href="https://github.com/wangwanjie/Lumen/releases" target="_blank" rel="noopener">v0.3.5</a></li>
+        <li><a class="mono" href="https://github.com/wangwanjie/Lumen/releases" target="_blank" rel="noopener">v0.3.6</a></li>
       </ul>
 
     </div>
@@ -2998,8 +2998,32 @@
     </div>
   </section>
 
+  <!-- ================= 0.3.6 新特性：对比、事件追踪与打开更多层级文件 ================= -->
+  <section class="section release" id="new" aria-labelledby="v036-title">
+    <div class="wrap">
+      <div class="release-head">
+        <div class="section-head">
+          <h2 id="v036-title">看清每次点击，也看清每处变化</h2>
+          <p>真实触摸逐条记录命中路径与手势状态，可点区域一眼看全；层级可与归档或基线持续对比，<code>.lookin</code> 与 Xcode 的 <code>.viewhierarchy</code> 文件也能直接打开。</p>
+        </div>
+        <a class="ver-link mono" href="https://github.com/wangwanjie/Lumen/releases" target="_blank" rel="noopener">0.3.6 新版本</a>
+      </div>
+      <dl class="caps caps-new" aria-label="0.3.6 改进">
+        <div class="cap"><dt>事件追踪</dt><dd>底部“事件”面板（⌃⌘J）开始捕获后，在 App 上的每次触摸、鼠标或滚轮都列出接收视图、命中路径、响应链与手势状态变化；停止或断开后自动卸载，命令行 <code>lumen events --watch</code>。</dd></div>
+        <div class="cap"><dt>可交互区域</dt><dd>画布叠加整页的可点区域：控件、手势、可编辑文本与 SwiftUI 可点视图，按扩大的热区、<code>contentShape</code> 与父视图裁剪计算，过小的标红。</dd></div>
+        <div class="cap"><dt>快照对比</dt><dd>选一个归档，或把当前层级、时间轴中的修订设为基线；大纲标出新增、删除、变化，画布着色并以虚线显示被删除的节点，差异可跳转、可复制。</dd></div>
+        <div class="cap"><dt>打开更多层级文件</dt><dd>直接打开 <code>.lookin</code> 与 Xcode 导出的 <code>.viewhierarchy</code>，转成 Lumen 快照离线查看；大文件显示进度、可取消，类名按白名单检查。</dd></div>
+        <div class="cap"><dt>属性更全</dt><dd>补齐 UIKit 常用控件、表格与集合视图、导航栏等分组，CALayer 子类与键盘参考线，以及 AppKit 的 20 多类视图与控件；能安全写入的属性可直接改。</dd></div>
+        <div class="cap"><dt>主窗口找得准</dt><dd>App 带调试工具窗口、悬浮球或覆盖层时，按主窗口声明、可见性与内容推断主窗口，卡片预览、默认展开与 AI 截图统一使用。</dd></div>
+        <div class="cap"><dt>AI 也能追事件</dt><dd>MCP 新增 <code>lumen_capture_events</code> 与 <code>lumen_interaction_regions</code>：用户复现时记录真实点击，列出整页可点区域。</dd></div>
+        <div class="cap"><dt>3D 更稳</dt><dd>深层层栈前排不再被裁掉，拾取按遮罩与圆角判断，拖时间轴不再重新解码全部纹理。</dd></div>
+        <div class="cap"><dt>细节更顺</dt><dd>约束行可复制并跳转到另一端节点，右键复制子树为缩进文本，控制台满 500 条后继续滚动，主窗口关闭后可从 Dock 重新打开。</dd></div>
+      </dl>
+    </div>
+  </section>
+
   <!-- ================= 0.3.4 新特性：图片看得更清楚 ================= -->
-  <section class="section release" id="new" aria-labelledby="v034-title">
+  <section class="section release" id="v034" aria-labelledby="v034-title">
     <div class="wrap">
       <div class="release-head">
         <div class="section-head">
@@ -3468,7 +3492,7 @@
           </div>
           <div class="tab-panel" role="tabpanel" id="panel-spm" aria-labelledby="tab-spm">
             <p>Xcode 中 File → Add Package Dependencies，输入 <code>https://github.com/wangwanjie/Lumen.git</code>，把 <code>LumenServer</code> 加到 App target；或写进 <code>Package.swift</code>：</p>
-            <div class="code"><div class="code-bar"><span>Package.swift</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>.package(url: "https://github.com/wangwanjie/Lumen.git", from: "0.3.5"),
+            <div class="code"><div class="code-bar"><span>Package.swift</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>.package(url: "https://github.com/wangwanjie/Lumen.git", from: "0.3.6"),
 <span class="c">// target 依赖</span>
 .product(name: "LumenServer", package: "Lumen"),</code></pre></div>
             <p>启动时调用：</p>
@@ -3492,7 +3516,7 @@ LumenServer.start()
           </div>
           <div class="tab-panel" role="tabpanel" id="panel-pods" aria-labelledby="tab-pods" hidden>
             <p>只在 Debug 配置中集成，启动代码与 SPM 相同：</p>
-            <div class="code"><div class="code-bar"><span>Podfile</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>pod 'LumenServer', :podspec => 'https://raw.githubusercontent.com/wangwanjie/Lumen/v0.3.5/LumenServer.podspec', :configurations => ['Debug']</code></pre></div>
+            <div class="code"><div class="code-bar"><span>Podfile</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>pod 'LumenServer', :podspec => 'https://raw.githubusercontent.com/wangwanjie/Lumen/v0.3.6/LumenServer.podspec', :configurations => ['Debug']</code></pre></div>
             <div class="code"><div class="code-bar"><span>Swift</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>#if DEBUG
 import LumenServer
 LumenServer.start()   <span class="c">// Objective-C：@import LumenServer; [LumenServer start];</span>
@@ -3673,7 +3697,7 @@ lumen set 12 UIView.alpha 0.5                 <span class="c"># 运行时改属�
         </aside>
         <div>
           <p>iOS 12+（SPM 为 iOS 15+）与 Mac Catalyst 的 UIKit 界面。SPM 添加 <code>https://github.com/wangwanjie/Lumen.git</code> 后选 <code>LumenLite</code> 产品；CocoaPods 在所有配置中集成：</p>
-          <div class="code"><div class="code-bar"><span>Podfile</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>pod 'LumenLite', :podspec => 'https://raw.githubusercontent.com/wangwanjie/Lumen/v0.3.5/LumenLite.podspec'</code></pre></div>
+          <div class="code"><div class="code-bar"><span>Podfile</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>pod 'LumenLite', :podspec => 'https://raw.githubusercontent.com/wangwanjie/Lumen/v0.3.6/LumenLite.podspec'</code></pre></div>
           <div class="code"><div class="code-bar"><span>Swift</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>import LumenLite
 
 let options = LumenLite.Options()
@@ -3705,7 +3729,7 @@ LumenLite.startAutoExportOnScreenshot(directory: LumenLite.defaultDirectory, tar
         <div class="cap"><dt>设计稿对比</dt><dd>叠加参考图，给出还原度。</dd></div>
         <div class="cap"><dt>无障碍检查</dt><dd>按 VoiceOver 顺序列出元素与 traits。</dd></div>
         <div class="cap"><dt>外观覆盖</dt><dd>运行时切深色、大字号、从右到左。</dd></div>
-        <div class="cap"><dt>.lumen 归档</dt><dd>完整快照存成单个文件，离线打开。</dd></div>
+        <div class="cap"><dt>.lumen 归档</dt><dd>完整快照存成单个文件，离线打开；也能打开 .lookin 与 .viewhierarchy。</dd></div>
         <div class="cap"><dt>零改动注入</dt><dd>不改工程，一键注入 Mac App、模拟器、iOS 安装包与 USB 真机。</dd></div>
         <div class="cap"><dt>手势面板</dt><dd>大纲行首竖条标出手势，点按查看并开关。</dd></div>
         <div class="cap"><dt>屏蔽的类</dt><dd>按类名隐藏图层及子树，可临时显示。</dd></div>
@@ -3713,6 +3737,8 @@ LumenLite.startAutoExportOnScreenshot(directory: LumenLite.defaultDirectory, tar
         <div class="cap"><dt>后台自动恢复</dt><dd>App 进入后台时提示，回到前台自动刷新。</dd></div>
         <div class="cap"><dt>控制台执行方法</dt><dd>在控制台调用节点、layer 或 VC 上的方法。</dd></div>
         <div class="cap"><dt>点击诊断</dt><dd>某一点命中了谁、其他视图为何被跳过。</dd></div>
+        <div class="cap"><dt>事件追踪</dt><dd>记录真实触摸的命中路径、响应链与手势状态。</dd></div>
+        <div class="cap"><dt>快照对比</dt><dd>与归档或基线比较，标出新增、删除与变化。</dd></div>
         <div class="cap"><dt>修改记录</dt><dd>运行时改过的属性留有记录，修改可撤销。</dd></div>
         <div class="cap"><dt>应用日志</dt><dd>按需开启，在 Lumen 底部面板查看被调试 App 的日志。</dd></div>
       </dl>

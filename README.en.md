@@ -30,26 +30,29 @@ Lumen inspects the view hierarchy of a running app and exposes the same capabili
 | Hierarchy outline | Tree outline linked with the canvas, which highlights the row under the pointer; filter by class name, text and more, and drill into search results; type a class or view controller name prefix to jump to a row; depth presets (⌥⌘1…⌥⌘5) expand by window and view controller; focus mode shows a single subtree (Esc exits); expansion state is remembered per app; `UIWindowScene` and layout guides appear in the tree; indentation narrows for deep hierarchies so the deepest rows stay visible; font size, row height and indent guides are adjustable in Settings |
 | Class blocking | Keep a list of blocked classes in Settings: the canvas skips matching nodes and their subtrees, the outline dims them and offers temporary reveal, re-block and block-this-class |
 | SwiftUI | Shows the SwiftUI logical view tree under each hosting view: `Text` strings, controls such as `Button` / `Toggle` / `TextField`, modifier chains with arguments, and property values from the debug data (including `@State`); searchable by text. Enabled automatically when LumenServer is linked or injected. Logical nodes load progressively: hosting views that are slow to read the first time show the platform hierarchy first and are filled in in the background when the app is idle, so a large app like iOS Settings shows its first screen in 0.4 s instead of about 26 s |
-| Inspector | A geometry card (parent and selection size, the distance to each parent edge, origin and window coordinates); attributes grouped by class, class chain (hover to see the framework each class lives in), owning view controller, ivar names and their owners, accessibilityIdentifier; enums such as `contentMode` and `textAlignment` show case names and can be changed from a menu; an Event Handling section lists a control's target-actions and `UIAction`s; nodes that hold images get an Images section (image name, open each original); a view controller's children list one child per line with its address; constraint rows wrap to show the full summary |
+| Inspector | A geometry card (parent and selection size, the distance to each parent edge, origin and window coordinates); attributes grouped by class, class chain (hover to see the framework each class lives in), owning view controller, ivar names and their owners, accessibilityIdentifier; enums such as `contentMode` and `textAlignment` show case names and can be changed from a menu; an Event Handling section lists a control's target-actions and `UIAction`s; nodes that hold images get an Images section (image name, open each original); a view controller's children list one child per line with its address; constraint rows wrap to show the full summary, can be copied and jump to the node at the other end; attribute groups cover common UIKit controls (text views, system controls, table and collection views and their cells, flow layouts, navigation / tab / tool / search bars, UITraitCollection), CALayer and its subclasses (shape, gradient, text layers and more), layout guides (including the keyboard layout guide, with the constraints that reference them) and 20+ AppKit view and control classes (NSTextView, NSTableView, NSOutlineView, NSCollectionView, Liquid Glass views and more) |
 | Live attribute editing | Edit attributes in the inspector (drag to nudge numbers, color picker, text…), including colors and text whose value is nil; hide or show a node from the outline or canvas context menu; changes are logged, undoable and can be copied as an AI prompt. CLI: `lumen set` (enums accept case names such as `scaleAspectFit`) |
 | App-defined attributes | Implement `@objc lumen_debugInfo()` on a view, layer or view controller to show your own state at the top of the inspector; entries with a setter are editable. Implement `+lumen_colorAliases` to label colors with design token names (see “Customizing the inspector” below) |
 | Method invocation | List and call methods on a node, its layer or its view controller from the console, with inline prediction and Tab completion for selectors and one field per argument (colors open the color panel); returned objects can become the next target, list their methods or be revealed in the outline. CLI: `lumen methods` / `lumen invoke` |
 | Gestures | A bar at the start of an outline row marks views with gesture recognizers; click it to open the gesture panel showing class, superclass, owning ivar, state, target/action and delegate, and enable or disable each recognizer. CLI: `lumen gestures` |
 | Constraint diagnostics | Auto Layout ambiguity, intrinsic size, hugging / compression priorities and every constraint affecting the node. CLI: `lumen constraints` |
 | Hit-test diagnostics | Explains which view a point hits, why others were skipped, the responder chain and candidate gestures. CLI: `lumen hittest` |
+| Event tracing | Click “Start Capture” in the Events panel at the bottom (⌃⌘J) and use the app: every real touch (mouse and scroll wheel on macOS, remote presses on tvOS) is listed with the view that received it, the hit path, the responder chain and gesture state changes (possible → began / ended / failed…); optionally record drags and scrolls and show private system gestures. Capture is off by default, and the app removes its hook when capture stops or the connection ends. CLI: `lumen events --watch` |
+| Interaction regions | The “Interaction Regions” toggle in the canvas toolbar overlays every tappable area on the screen: controls, views with gesture recognizers, editable text, SwiftUI buttons and `onTapGesture` views. The area that actually receives touches honors hit areas enlarged by `point(inside:)` / `hitTest`, SwiftUI `contentShape` and clipping by parent views; regions below the minimum touch size (44×44 pt on touch platforms, 20×20 pt on macOS) are red, and the audit's small-touch-target rule uses the same geometry |
 | Accessibility | Lists accessibility elements in VoiceOver order (label, value, hint, traits). CLI: `lumen a11y` |
 | Appearance overrides | Switch dark mode, Dynamic Type size and right-to-left layout at runtime. CLI: `lumen appearance` |
 | Audit | Finds small touch targets, truncated text, low contrast, occlusion, ambiguous layout, missing accessibility, masks that hide content entirely or leave only a sliver visible, and more, with causes and suggested fixes; export reports, tune thresholds, gate CI. CLI: `lumen audit` |
 | Timeline | Every hierarchy change while connected is recorded; browse past snapshots and compare any two points in time |
+| Snapshot comparison | From Debug › Compare or the Compare panel at the bottom, pick a `.lumen`, `.lookin` or `.viewhierarchy` archive, or set the current hierarchy or a timeline revision as the baseline; later hierarchies are compared against it continuously. The outline badges added, removed and changed nodes, the canvas tints differences and draws removed nodes as dashed ghosts, and the panel lists every difference with jump-to-node and copy-as-text; drawn-content-only changes can be ignored |
 | Design comparison | Overlay a reference image on the canvas (overlay / difference modes, adjustable opacity), align it to a window and get a match score |
-| Copy & export | Copy class name, Lumen selector, node description, an AI-ready prompt, the image name; export node screenshots; open the layer image or each image a node holds (image, highlighted, background, replacement, layer bitmap, at native pixels) in Preview |
+| Copy & export | Copy class name, Lumen selector, node description, an AI-ready prompt, the image name, a subtree as indented text; export node screenshots; open the layer image or each image a node holds (image, highlighted, background, replacement, layer bitmap, at native pixels) in Preview |
 | Auto refresh | Manual by default; optionally refresh on an interval or whenever the app reports hierarchy changes. When on, the toolbar button is highlighted with its status and flashes on each applied change; while you click, drag, scroll or edit, new hierarchies go to the timeline and replace the view once you stop |
 | Selector queries | CSS-like syntax: class names, `#identifier`, `[text*="Login"]`, `:visible`, descendant / child combinators |
 | `.lumen` archives | Save the hierarchy, all node details and textures into one `.lumen` file (File → Export Snapshot… or `lumen archive save`); open it offline in the app, or query, audit and diff it from the CLI |
 | JSON snapshots & diff | `lumen snapshot save` writes a JSON hierarchy snapshot (`lumen.snapshot` format); diff it against another snapshot or the live UI (usable as a CI assertion) |
 | Command line | `lumen` covers app discovery (this Mac, USB devices, LAN), hierarchy, queries, node details, screenshots, snapshots and archives, audits, live editing, source lookup and injection |
-| AI assistants | `lumen mcp` runs as an MCP server with tools for hierarchy, queries, node details, screenshots, snapshot diffs, audits, hit-testing, constraints, accessibility, attribute editing, method calls, appearance overrides, source lookup and app log queries; `lumen_get_node` lists the images a node holds under `[images]` and `lumen_screenshot image=<slot>` reads an original image |
-| Target picker | Debuggable apps appear as cards grouped by platform and device, labelled USB / Wi-Fi / LAN / Simulator / This Mac, with a preview of the main window; when one process runs both a linked and an injected server, it is listed once |
+| AI assistants | `lumen mcp` runs as an MCP server with tools for hierarchy, queries, node details, screenshots, snapshot diffs, audits, hit-testing, constraints, accessibility, attribute editing, method calls, appearance overrides, source lookup and app log queries; `lumen_get_node` lists the images a node holds under `[images]` and `lumen_screenshot image=<slot>` reads an original image; `lumen_capture_events` records real touches, hit paths and gesture state changes while the user reproduces a problem, and `lumen_interaction_regions` lists every tappable area |
+| Target picker | Debuggable apps appear as cards grouped by platform and device, labelled USB / Wi-Fi / LAN / Simulator / This Mac, with a preview of the main window; when an app has several windows (debug-tool windows, floating buttons, overlays), the main window is inferred from generic signals such as the window the app declares as main, visibility, window level and content, and the card preview, default outline expansion, reference image, MCP screenshots and hit-testing all use it; when one process runs both a linked and an injected server, it is listed once |
 | Background handling | Shows a notice with retry when the target app moves to the background or is suspended, and reloads the hierarchy and textures automatically once it is back |
 | Disconnect snapshot | Debug ▸ Disconnect (⌘.) disconnects on demand. When the target app quits, crashes or drops off the network, the last hierarchy, the details already read and the textures stay on screen read-only and can be saved as a `.lumen` snapshot; Lumen switches back to live once the same app reappears |
 | App Log | With “Collect logs” on (off by default; turn it on in Settings or the panel toolbar), the App Log panel shows stdout / stderr and os_log for apps started with Launch for Debugging and for apps that link LumenServer; a virtualized list keeps up with heavy logging, with text search, source and level filters, and allow / deny rules |
@@ -104,7 +107,7 @@ In Xcode choose File → Add Package Dependencies, enter `https://github.com/wan
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/wangwanjie/Lumen.git", from: "0.3.5"),
+    .package(url: "https://github.com/wangwanjie/Lumen.git", from: "0.3.6"),
 ],
 targets: [
     .target(name: "MyApp", dependencies: [
@@ -144,7 +147,7 @@ SwiftPM links dependencies in every configuration, so Release builds still link 
 ### 3. CocoaPods (Debug only)
 
 ```ruby
-pod 'LumenServer', :podspec => 'https://raw.githubusercontent.com/wangwanjie/Lumen/v0.3.5/LumenServer.podspec', :configurations => ['Debug']
+pod 'LumenServer', :podspec => 'https://raw.githubusercontent.com/wangwanjie/Lumen/v0.3.6/LumenServer.podspec', :configurations => ['Debug']
 ```
 
 The code is the same as above (Swift: `import LumenServer` and `LumenServer.start()` inside `#if DEBUG`; Objective-C: `@import LumenServer;` then `[LumenServer start]`).
@@ -225,7 +228,7 @@ Swift Package Manager: add `https://github.com/wangwanjie/Lumen.git` and add the
 CocoaPods (all configurations, including Release):
 
 ```ruby
-pod 'LumenLite', :podspec => 'https://raw.githubusercontent.com/wangwanjie/Lumen/v0.3.5/LumenLite.podspec'
+pod 'LumenLite', :podspec => 'https://raw.githubusercontent.com/wangwanjie/Lumen/v0.3.6/LumenLite.podspec'
 ```
 
 You can also download `LumenLite_v<version>.xcframework.zip` from [Releases](https://github.com/wangwanjie/Lumen/releases/latest), unzip it and drag it into your project.
@@ -329,7 +332,7 @@ extension NSObject {
 
 ## AI assistants (MCP)
 
-`lumen mcp` runs a [Model Context Protocol](https://modelcontextprotocol.io) server with tools to list and select apps, read the hierarchy, run selector queries, find text, read node details, take screenshots, diff snapshots, audit, hit-test, inspect constraints and accessibility, edit attributes, invoke methods, override appearance, locate source code and query app logs (`lumen_get_logs`: filter by text / regex / level / subsystem, read incrementally with a `since` cursor, wait for new entries, include logs from the process before a restart or crash).
+`lumen mcp` runs a [Model Context Protocol](https://modelcontextprotocol.io) server with tools to list and select apps, read the hierarchy, run selector queries, find text, read node details, take screenshots, diff snapshots, audit, hit-test, inspect constraints and accessibility, edit attributes, invoke methods, override appearance, locate source code and query app logs (`lumen_get_logs`: filter by text / regex / level / subsystem, read incrementally with a `since` cursor, wait for new entries, include logs from the process before a restart or crash), trace real input events (`lumen_capture_events`: start → let the user reproduce → read → stop) and list tappable regions (`lumen_interaction_regions`).
 
 Claude Code:
 
@@ -397,6 +400,7 @@ sudo ln -sf /Applications/Lumen.app/Contents/Helpers/lumen /usr/local/bin/lumen
 | `lumen archive save current.lumen` | Save a full archive (hierarchy, node details, textures) that the app opens offline |
 | `lumen audit --fail-on error` | Audit the UI; exit code 1 when error-level findings exist |
 | `lumen set 12 UIView.alpha 0.5` | Change an attribute at runtime |
+| `lumen events --watch` | Stream the real touch / mouse events the app receives: hit path, responder chain and gesture state changes (`--duration <seconds>` to stop automatically) |
 | `lumen launch --mac <App> [--resign]` | Launch with zero-change injection; add `--resign` to launch a re-signed copy of a third-party Hardened Runtime app |
 | `lumen launch --ios <ipa> [--device <device>]` | Run an iOS app package on this Mac, or re-sign and install it on a device |
 | `lumen simulators [UDID [--system]]` / `lumen identities` | List simulators and their apps (`--system` adds system apps) / signing certificates and provisioning profiles |
@@ -412,6 +416,8 @@ Global options: `--json` for stable JSON output, `--app <name|bundle id|pid|UDID
 - Copies that Launch for Debugging re-signs and installs on a device enable LAN connections so the device can also be found over Wi-Fi; anyone on the same network can connect to such a copy, so debug on a network you trust.
 - Launch for Debugging only changes copies in the cache: re-signing and removing the quarantine flag happen on copies under `~/Library/Caches/lumen/`, never on the original app; copies of Chromium apps use their own data directory and never touch the original's sign-ins or cookies.
 - Text in secure text fields (passwords) is always returned masked and never leaves the debugged app.
+- Event tracing hooks the app's event dispatch only while capturing and removes the hook as soon as capture stops or the connection ends.
+- When opening `.lookin` / `.viewhierarchy` files, every class named in the archive is checked against an allowlist and mapped to read-only data models; Lumen never instantiates arbitrary classes chosen by the file, and file size, hierarchy depth and image dimensions are capped.
 - Data flows only between Lumen, `lumen` and the debugged app on your machine; nothing is uploaded.
 
 ## Sponsor
