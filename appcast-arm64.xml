@@ -6,6 +6,27 @@
         <description>Lumen release feed.</description>
         <language>en</language>
         <item>
+            <title>0.3.8</title>
+            <pubDate>Wed, 09 Dec 2026 12:49:00 +0800</pubDate>
+            <link>https://github.com/wangwanjie/Lumen/releases/tag/v0.3.8</link>
+            <sparkle:version>13</sparkle:version>
+            <sparkle:shortVersionString>0.3.8</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://github.com/wangwanjie/Lumen/releases/download/v0.3.8/Lumen_v0.3.8_arm64.dmg" length="19665611" type="application/octet-stream" sparkle:edSignature="KGYYguU8L2sqjdAjYoluV+30c4yg8lOvInNa8Jkbv9S0sEWI7FdiivlxAoo9XahetUyeIP+R9BDvJa9DXpoICw==" />
+            <description>&lt;h2&gt;Lumen 0.3.8&lt;/h2&gt;
+&lt;h3&gt;对照设计稿&lt;/h3&gt;
+&lt;ul&gt;&lt;li&gt;画布参考图可对照任意图层：参考图铺满该图层的 frame，与图层、子视图以及画在它背后的背景（祖先背景、更早的兄弟）合成后比较，给出还原度&lt;/li&gt;&lt;li&gt;图层右键菜单新增“对照参考图”“选择参考图对照…”；参考图面板新增“定位对照图层”，在画布中选中并闪烁高亮，工具栏提示显示当前对照的图层&lt;/li&gt;&lt;li&gt;命令行新增 `lumen compare &amp;lt;ID&amp;gt; &amp;lt;设计稿&amp;gt;`，MCP 新增 `lumen_compare_reference`：与 App 参考图面板口径一致，可输出差异热图，并列出压在节点上方、参与截图的视图&lt;/li&gt;&lt;/ul&gt;
+&lt;h3&gt;最近打开&lt;/h3&gt;
+&lt;ul&gt;&lt;li&gt;“文件 › 打开最近使用”与空状态页列出最近打开或保存过的 `.lumen` 快照与 `.lookin`、`.viewhierarchy` 文件，一键重新打开；文件被移动或删除时自动移出列表，可清除&lt;/li&gt;&lt;/ul&gt;
+&lt;h3&gt;画面还原&lt;/h3&gt;
+&lt;ul&gt;&lt;li&gt;液态玻璃标签栏：透镜背景遵循兄弟层的擦除效果，背景模糊层应用颜色矩阵，还原结果更接近真机&lt;/li&gt;&lt;/ul&gt;
+&lt;h3&gt;LumenLite 轻量导出库&lt;/h3&gt;
+&lt;ul&gt;&lt;li&gt;单层纹理的像素预算与张数上限优先分给可视区域内、最上层的节点：横屏播放页这类盖在竖屏页面、侧边栏长列表之上的页面，不再因为底层图层先用完预算而没有单层图&lt;/li&gt;&lt;li&gt;打开 `texturesOffscreenNodes` 时，屏幕外节点只使用可视区域内节点用剩的预算&lt;/li&gt;&lt;li&gt;新增 `textureBuffering` 选项（默认 `Compressed`）：每张纹理渲染完立即交给后台并发 LZ4 压缩并释放位图，导出峰值内存从“全部位图之和”降到约“压缩数据 + 在途位图”；在途位图上限由 `maxInFlightCompressionBytes` 配置（默认 16 MB，0 表示不限制）；`Uncompressed` 为原样存放&lt;/li&gt;&lt;li&gt;导出结果新增 `peakTextureMemoryBytes`，便于按实测峰值调整 `textureBuffering` 与 `maxTotalTexturePixels`&lt;/li&gt;&lt;/ul&gt;
+&lt;h3&gt;修复与改进&lt;/h3&gt;
+&lt;ul&gt;&lt;li&gt;英文与繁体中文界面中，检查器未选中节点时的标题文案改正&lt;/li&gt;&lt;/ul&gt;</description>
+        </item>
+        <item>
             <title>0.3.6</title>
             <pubDate>Wed, 02 Dec 2026 20:39:50 +0800</pubDate>
             <link>https://github.com/wangwanjie/Lumen/releases/tag/v0.3.6</link>
