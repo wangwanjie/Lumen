@@ -7,12 +7,12 @@
 #   pod 'LumenLite', :podspec => 'https://raw.githubusercontent.com/wangwanjie/Lumen/v<版本>/LumenLite.podspec'
 #
 # 二进制包由 Scripts/build_lite_xcframework.sh 构建，作为 Release 附件 LumenLite_v<版本>.xcframework.zip 上传；
-# 下面的 a48d094124f6ec2152f889a19345987e86c5c9607b3b3470a760b00d42fc2c5b 由 Scripts/sync_distribution.sh 在同步到发布仓库时替换为该 zip 的 SHA-256，
+# 下面的 51f4fd3844049a4887be90417182f77e99282584a1969e38779a3223a0277ba5 由 Scripts/sync_distribution.sh 在同步到发布仓库时替换为该 zip 的 SHA-256，
 # 本文件不能直接用于 pod install，请使用发布仓库 tag 中的 LumenLite.podspec。
 # 版本号由 Scripts/bump_version.sh 统一管理。
 Pod::Spec.new do |s|
   s.name             = 'LumenLite'
-  s.version          = '0.3.6'
+  s.version          = '0.3.8'
   s.summary          = 'Lumen 轻量导出库：线上版本把界面现场导出为 .lumen 离线归档，供 Lumen.app 查看。'
   s.description      = <<-DESC
     LumenLite 在调用时把指定 UIWindow / UIViewController 的界面层级、节点属性、Auto Layout 约束与分层纹理
@@ -23,7 +23,7 @@ Pod::Spec.new do |s|
   s.author           = { 'wangwanjie' => 'https://github.com/wangwanjie' }
   s.source           = {
     :http   => "https://github.com/wangwanjie/Lumen/releases/download/v#{s.version}/LumenLite_v#{s.version}.xcframework.zip",
-    :sha256 => 'a48d094124f6ec2152f889a19345987e86c5c9607b3b3470a760b00d42fc2c5b'
+    :sha256 => '51f4fd3844049a4887be90417182f77e99282584a1969e38779a3223a0277ba5'
   }
 
   # 与 xcframework 的部署目标一致（Scripts/build_lite_xcframework.sh）

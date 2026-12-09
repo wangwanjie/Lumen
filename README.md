@@ -44,15 +44,15 @@ Lumen 用来查看运行中 App 的视图层级，并把同一套能力开放给
 | 审计 | 检查触控区域过小、文字截断、对比度低、遮挡、布局歧义、无障碍缺失、遮罩把内容整个挡住或只露出一小部分等问题，并给出原因与修复建议；可导出报告，可配置阈值作为 CI 判定；命令行 `lumen audit` |
 | 时间轴 | 连接期间每次层级变化记入时间轴，可回看历史快照，并比较任意两个时间点之间的变化 |
 | 快照对比 | 调试菜单“对比”或底部“对比”面板：选择 `.lumen`、`.lookin`、`.viewhierarchy` 归档，或把当前层级、时间轴中的某个修订设为基线，之后的层级与它持续比较；大纲标出新增、删除、变化的节点，画布按差异着色，被删除的节点以虚线轮廓显示；面板列出差异，可跳转节点、复制为文本，可忽略只有绘制内容不同的变化 |
-| 设计稿对比 | 在画布上叠加参考图（叠加 / 差异模式、可调不透明度），对齐窗口后给出还原度 |
+| 设计稿对比 | 在画布上叠加参考图（叠加 / 差异模式、可调不透明度），可对照任意图层：参考图铺满该图层的 frame，与图层、子视图以及画在它背后的背景合成后比较并给出还原度；图层右键菜单“对照参考图”直接选中，“定位对照图层”在画布中闪烁高亮；命令行 `lumen compare` 与 MCP `lumen_compare_reference` 使用同一套口径，可输出差异热图 |
 | 复制与导出 | 复制类名、Lumen 选择器、节点描述，复制为 AI 提示，复制图片名，复制子树为缩进文本，导出节点截图；“用“预览”打开”图层图片与节点持有的各张图片（图片、高亮图、背景图、替换图、图层位图，按原像素输出） |
 | 自动刷新 | 默认仅手动刷新；可开启按间隔刷新或在 App 通知层级变化时自动刷新，开启时工具栏按钮高亮并显示状态，每次应用变化时闪一下；正在点击、拖动、滚动或编辑时新层级先记入时间轴，停手后再替换界面 |
 | 选择器查询 | 类 CSS 语法：类名、`#identifier`、`[text*="登录"]`、`:visible`、后代 / 子代组合 |
 | `.lumen` 完整归档 | 把层级、全部节点详情与纹理存成单个 `.lumen` 文件（App 菜单“导出快照…”或 `lumen archive save`），可在 App 中离线打开，也可离线查询、审计、对比 |
-| 打开其他层级文件 | App 可直接打开 `.lookin` 文件与 Xcode Debug View Hierarchy 导出的 `.viewhierarchy` 文件（打开面板、拖入窗口或在 Finder 中双击），转换为 Lumen 快照离线查看：层级、类名与继承链、几何、可见性、颜色、文本、控制器、属性与截图；大文件打开时显示进度，可按 Esc 取消；正在实时查看 App 时拖入文件会先确认再替换 |
+| 打开其他层级文件 | App 可直接打开 `.lookin` 文件与 Xcode Debug View Hierarchy 导出的 `.viewhierarchy` 文件（打开面板、拖入窗口或在 Finder 中双击），转换为 Lumen 快照离线查看：层级、类名与继承链、几何、可见性、颜色、文本、控制器、属性与截图；大文件打开时显示进度，可按 Esc 取消；正在实时查看 App 时拖入文件会先确认再替换；“文件 › 打开最近使用”与空状态页列出最近打开或保存过的快照与归档，可一键重新打开，文件被移动或删除时自动移出列表 |
 | JSON 快照与对比 | `lumen snapshot save` 保存 JSON 层级快照（`lumen.snapshot` 格式），与另一个快照或当前界面 diff，可作为 CI 断言 |
 | 命令行 | `lumen` 覆盖发现 App（本机、USB 真机、局域网）、层级、查询、节点详情、截图、快照与归档、审计、运行时修改、源码定位、注入启动 |
-| AI 助手 | `lumen mcp` 以 MCP 服务运行，提供层级、查询、节点详情、截图、快照对比、审计、hit-test、约束、无障碍、改属性、调用方法、外观覆盖、源码定位、应用日志查询等工具；`lumen_get_node` 列出节点持有的图片 `[images]`，`lumen_screenshot image=<槽位>` 读取图片原图；`lumen_capture_events` 在用户复现时记录真实触摸、命中路径与手势状态变化，`lumen_interaction_regions` 列出整页的可点区域 |
+| AI 助手 | `lumen mcp` 以 MCP 服务运行，提供层级、查询、节点详情、截图、快照对比、审计、hit-test、约束、无障碍、改属性、调用方法、外观覆盖、源码定位、应用日志查询等工具；`lumen_get_node` 列出节点持有的图片 `[images]`，`lumen_screenshot image=<槽位>` 读取图片原图；`lumen_capture_events` 在用户复现时记录真实触摸、命中路径与手势状态变化，`lumen_interaction_regions` 列出整页的可点区域，`lumen_compare_reference` 对照设计稿给出还原度与差异热图 |
 | 目标选择 | 以卡片网格列出可调试的 App，按平台分组、按设备归类，标明 USB / Wi-Fi / 局域网 / 模拟器 / 本机，卡片显示主窗口预览；App 有多个窗口（调试工具窗口、悬浮球、覆盖层等）时按 App 声明的主窗口、可见性、窗口层级与内容等通用信号推断主窗口，卡片预览、层级默认展开、参考图、MCP 截图与 hit-test 统一使用；同一进程里同时有集成与注入的两份采集端时只列一份 |
 | 后台提示 | 目标 App 进入后台或被挂起时给出提示与重试，恢复后自动重新拉取层级与纹理 |
 | 断线保留现场 | 调试菜单“断开连接”（⌘.）可主动断开；目标 App 退出、崩溃或网络断开时，最后一份层级、已读取的详情与纹理继续以只读方式显示，可另存为 `.lumen` 快照；同一 App 重新出现时自动切回实时 |
@@ -111,7 +111,7 @@ Xcode 中 File → Add Package Dependencies，输入 `https://github.com/wangwan
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/wangwanjie/Lumen.git", from: "0.3.6"),
+    .package(url: "https://github.com/wangwanjie/Lumen.git", from: "0.3.8"),
 ],
 targets: [
     .target(name: "MyApp", dependencies: [
@@ -151,7 +151,7 @@ SPM 无法按配置链接依赖，Release 构建也会链接 LumenServer，但 `
 ### 3. CocoaPods（仅 Debug 配置）
 
 ```ruby
-pod 'LumenServer', :podspec => 'https://raw.githubusercontent.com/wangwanjie/Lumen/v0.3.6/LumenServer.podspec', :configurations => ['Debug']
+pod 'LumenServer', :podspec => 'https://raw.githubusercontent.com/wangwanjie/Lumen/v0.3.8/LumenServer.podspec', :configurations => ['Debug']
 ```
 
 代码同上（Swift：`#if DEBUG` 中 `import LumenServer` 并调用 `LumenServer.start()`；Objective-C：`@import LumenServer;` 后 `[LumenServer start]`）。
@@ -218,7 +218,8 @@ LumenLite 是可以放进线上（Release）版本的轻量导出库。调用时
 - **只在导出时工作**：采集与渲染在主线程（150 个节点的典型页面约 50 ms），PNG 编码与写盘在后台队列；一份典型页面的归档约 1 MB。
 - **隐私**：密码框文本一律掩码；`redactsText` 可把全部文本替换为掩码，`includesTextures = NO` 只导出层级与属性。
 - **支持范围**：iOS 12+（SPM 为 iOS 15+）与 Mac Catalyst 的 UIKit 界面，ObjC / Swift 均可；SwiftUI 宿主视图按普通 view 导出（能看到截图）。
-- **体积可控**：层级与详情压缩保存、相同纹理只存一份；`textureScale` 设置截图倍率（1 / 2 / 3 倍图），`maxTotalTexturePixels` 限制导出时的峰值内存。
+- **体积可控**：层级与详情压缩保存、相同纹理只存一份；`textureScale` 设置截图倍率（1 / 2 / 3 倍图），`maxTotalTexturePixels` 限制纹理像素总量，预算优先分给可视区域内、最上层的节点。
+- **内存峰值低**：默认 `textureBuffering = Compressed`，每张纹理渲染后立即交给后台并发 LZ4 压缩并释放位图，峰值约为压缩数据加在途位图（`maxInFlightCompressionBytes`，默认 16 MB）；导出结果的 `peakTextureMemoryBytes` 给出实测峰值。
 - **打开归档需要同版本或更新的 Lumen.app**（LumenLite 写出的是归档格式版本 2）。
 
 以预编译的静态 `LumenLite.xcframework` 发布（iOS 真机、模拟器、Mac Catalyst），不需要嵌入（Do Not Embed）。
@@ -232,7 +233,7 @@ Swift Package Manager：添加 `https://github.com/wangwanjie/Lumen.git` 后把 
 CocoaPods（所有配置，包括 Release）：
 
 ```ruby
-pod 'LumenLite', :podspec => 'https://raw.githubusercontent.com/wangwanjie/Lumen/v0.3.6/LumenLite.podspec'
+pod 'LumenLite', :podspec => 'https://raw.githubusercontent.com/wangwanjie/Lumen/v0.3.8/LumenLite.podspec'
 ```
 
 也可以从 [Releases](https://github.com/wangwanjie/Lumen/releases/latest) 下载 `LumenLite_v<版本>.xcframework.zip`，解压后拖进工程。
@@ -336,7 +337,7 @@ extension NSObject {
 
 ## AI 助手接入（MCP）
 
-`lumen mcp` 以 [Model Context Protocol](https://modelcontextprotocol.io) 服务运行，提供列出与选择 App、读取层级、选择器查询、按文本查找、节点详情、截图、快照对比、审计、hit-test、约束诊断、无障碍、运行时改属性、调用方法、外观覆盖、源码定位、应用日志查询（`lumen_get_logs`：按文本 / 正则 / 级别 / 子系统过滤，`since` 游标增量读取，可等待新日志，可查看重启或崩溃前进程的日志）、事件追踪（`lumen_capture_events`：start → 让用户复现 → read → stop）与可交互区域（`lumen_interaction_regions`）等工具。
+`lumen mcp` 以 [Model Context Protocol](https://modelcontextprotocol.io) 服务运行，提供列出与选择 App、读取层级、选择器查询、按文本查找、节点详情、截图、快照对比、审计、hit-test、约束诊断、无障碍、运行时改属性、调用方法、外观覆盖、源码定位、应用日志查询（`lumen_get_logs`：按文本 / 正则 / 级别 / 子系统过滤，`since` 游标增量读取，可等待新日志，可查看重启或崩溃前进程的日志）、事件追踪（`lumen_capture_events`：start → 让用户复现 → read → stop）、可交互区域（`lumen_interaction_regions`）与设计稿还原度（`lumen_compare_reference`：与 App 参考图面板口径一致，可返回差异热图）等工具。
 
 Claude Code：
 
@@ -405,6 +406,7 @@ sudo ln -sf /Applications/Lumen.app/Contents/Helpers/lumen /usr/local/bin/lumen
 | `lumen snapshot diff before.json --exit-code` | 与当前界面对比，有差异时退出码为 1 |
 | `lumen archive save current.lumen` | 保存完整归档（层级、节点详情与纹理），可在 App 中离线打开 |
 | `lumen audit --fail-on error` | 审计界面问题，存在错误级发现时退出码为 1 |
+| `lumen compare 12 design.png [--diff-out diff.png]` | 对照设计稿计算节点的还原度（与 App 参考图面板口径一致），可保存差异热图 |
 | `lumen set 12 UIView.alpha 0.5` | 运行时修改属性 |
 | `lumen events --watch` | 实时输出 App 收到的真实触摸 / 鼠标事件：命中路径、响应链与手势状态变化（`--duration 秒` 到时结束） |
 | `lumen launch --mac <App> [--resign]` | 零改动注入启动；第三方 Hardened Runtime App 加 `--resign` 启动重签副本 |

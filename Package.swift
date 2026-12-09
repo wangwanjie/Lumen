@@ -23,14 +23,14 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "LumenServer",
-            url: "https://github.com/wangwanjie/Lumen/releases/download/v0.3.6/LumenServer_v0.3.6.xcframework.zip",
-            checksum: "dfccb7f55a374713142a343ee8ce9064a2ef5d3386aeeb6e1d92fe0b4778cb54"
+            url: "https://github.com/wangwanjie/Lumen/releases/download/v0.3.8/LumenServer_v0.3.8.xcframework.zip",
+            checksum: "0e73ab5e3c535d391ce14537776a432aa1f12d6510df439b2603f1ad26d982a4"
         ),
         // 静态库 xcframework（iOS 真机、模拟器、Mac Catalyst 切片），头文件目录带 module.modulemap，可直接 import LumenLite
         .binaryTarget(
             name: "LumenLite",
-            url: "https://github.com/wangwanjie/Lumen/releases/download/v0.3.6/LumenLite_v0.3.6.xcframework.zip",
-            checksum: "a48d094124f6ec2152f889a19345987e86c5c9607b3b3470a760b00d42fc2c5b"
+            url: "https://github.com/wangwanjie/Lumen/releases/download/v0.3.8/LumenLite_v0.3.8.xcframework.zip",
+            checksum: "51f4fd3844049a4887be90417182f77e99282584a1969e38779a3223a0277ba5"
         ),
     ]
 )

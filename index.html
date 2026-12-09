@@ -1467,7 +1467,7 @@
       align-items: center;
       margin-top: 64px;
     }
-    #new .release-head, #v034 .release-head, #v030a .release-head {
+    #new .release-head, #v036 .release-head, #v034 .release-head, #v030a .release-head {
       max-width: none;
     }
     .release-head + .hl-row {
@@ -2824,7 +2824,7 @@
         <li>macOS 14 及以上</li>
         <li>Apple 公证</li>
         <li>内置自动更新</li>
-        <li><a class="mono" href="https://github.com/wangwanjie/Lumen/releases" target="_blank" rel="noopener">v0.3.6</a></li>
+        <li><a class="mono" href="https://github.com/wangwanjie/Lumen/releases" target="_blank" rel="noopener">v0.3.8</a></li>
       </ul>
 
     </div>
@@ -2998,8 +2998,29 @@
     </div>
   </section>
 
+  <!-- ================= 0.3.8 新特性：对照设计稿、最近打开与 LumenLite 省内存 ================= -->
+  <section class="section release" id="new" aria-labelledby="v038-title">
+    <div class="wrap">
+      <div class="release-head">
+        <div class="section-head">
+          <h2 id="v038-title">对着设计稿，一层一层还原</h2>
+          <p>参考图可对照任意图层并给出还原度，命令行与 AI 助手用同一套口径；最近打开的文件一键回到现场，线上导出的内存峰值更低。</p>
+        </div>
+        <a class="ver-link mono" href="https://github.com/wangwanjie/Lumen/releases" target="_blank" rel="noopener">0.3.8 新版本</a>
+      </div>
+      <dl class="caps caps-new" aria-label="0.3.8 改进">
+        <div class="cap"><dt>对照任意图层</dt><dd>参考图铺满所选图层的 frame，与图层、子视图以及画在它背后的背景合成后比较，给出还原度；图层右键“对照参考图”直接选中，“定位对照图层”在画布中闪烁高亮。</dd></div>
+        <div class="cap"><dt>命令行与 AI 算还原度</dt><dd>新增 <code>lumen compare</code> 与 MCP <code>lumen_compare_reference</code>，与 App 参考图面板口径一致，可输出差异热图，标出压在节点上方的视图。</dd></div>
+        <div class="cap"><dt>最近打开</dt><dd>“文件 › 打开最近使用”与空状态页列出最近打开或保存过的快照与归档，一键重新打开；文件被移动或删除时自动移出列表。</dd></div>
+        <div class="cap"><dt>液态玻璃更准</dt><dd>标签栏的透镜背景按兄弟层的擦除效果采样，背景模糊层应用颜色矩阵，还原结果更接近真机。</dd></div>
+        <div class="cap"><dt>LumenLite 省内存</dt><dd>纹理渲染后立即交给后台并发 LZ4 压缩并释放位图（<code>textureBuffering</code>），在途上限可配置，导出结果给出实测峰值 <code>peakTextureMemoryBytes</code>。</dd></div>
+        <div class="cap"><dt>LumenLite 先出顶层</dt><dd>单层纹理预算优先分给可视区域内、最上层的节点，横屏页盖在竖屏页面之上时，顶层页面同样有单层图。</dd></div>
+      </dl>
+    </div>
+  </section>
+
   <!-- ================= 0.3.6 新特性：对比、事件追踪与打开更多层级文件 ================= -->
-  <section class="section release" id="new" aria-labelledby="v036-title">
+  <section class="section release" id="v036" aria-labelledby="v036-title">
     <div class="wrap">
       <div class="release-head">
         <div class="section-head">
@@ -3492,7 +3513,7 @@
           </div>
           <div class="tab-panel" role="tabpanel" id="panel-spm" aria-labelledby="tab-spm">
             <p>Xcode 中 File → Add Package Dependencies，输入 <code>https://github.com/wangwanjie/Lumen.git</code>，把 <code>LumenServer</code> 加到 App target；或写进 <code>Package.swift</code>：</p>
-            <div class="code"><div class="code-bar"><span>Package.swift</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>.package(url: "https://github.com/wangwanjie/Lumen.git", from: "0.3.6"),
+            <div class="code"><div class="code-bar"><span>Package.swift</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>.package(url: "https://github.com/wangwanjie/Lumen.git", from: "0.3.8"),
 <span class="c">// target 依赖</span>
 .product(name: "LumenServer", package: "Lumen"),</code></pre></div>
             <p>启动时调用：</p>
@@ -3516,7 +3537,7 @@ LumenServer.start()
           </div>
           <div class="tab-panel" role="tabpanel" id="panel-pods" aria-labelledby="tab-pods" hidden>
             <p>只在 Debug 配置中集成，启动代码与 SPM 相同：</p>
-            <div class="code"><div class="code-bar"><span>Podfile</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>pod 'LumenServer', :podspec => 'https://raw.githubusercontent.com/wangwanjie/Lumen/v0.3.6/LumenServer.podspec', :configurations => ['Debug']</code></pre></div>
+            <div class="code"><div class="code-bar"><span>Podfile</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>pod 'LumenServer', :podspec => 'https://raw.githubusercontent.com/wangwanjie/Lumen/v0.3.8/LumenServer.podspec', :configurations => ['Debug']</code></pre></div>
             <div class="code"><div class="code-bar"><span>Swift</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>#if DEBUG
 import LumenServer
 LumenServer.start()   <span class="c">// Objective-C：@import LumenServer; [LumenServer start];</span>
@@ -3633,6 +3654,7 @@ lumen hierarchy --depth 4                     <span class="c"># 层级树</span>
 lumen query 'UIButton[text*="登录"]:visible' <span class="c"># 选择器查询</span>
 lumen screenshot 12 -o node.png               <span class="c"># 节点截图</span>
 lumen audit --fail-on error                   <span class="c"># 审计，出错退出码 1</span>
+lumen compare 12 design.png                   <span class="c"># 对照设计稿算还原度</span>
 lumen set 12 UIView.alpha 0.5                 <span class="c"># 运行时改属性</span></code></pre></div>
             <p class="sub">完整命令见 <a href="https://github.com/wangwanjie/Lumen#命令行速查" target="_blank" rel="noopener">README</a>，或运行 <code>lumen help</code>。</p>
           </div>
@@ -3697,7 +3719,7 @@ lumen set 12 UIView.alpha 0.5                 <span class="c"># 运行时改属�
         </aside>
         <div>
           <p>iOS 12+（SPM 为 iOS 15+）与 Mac Catalyst 的 UIKit 界面。SPM 添加 <code>https://github.com/wangwanjie/Lumen.git</code> 后选 <code>LumenLite</code> 产品；CocoaPods 在所有配置中集成：</p>
-          <div class="code"><div class="code-bar"><span>Podfile</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>pod 'LumenLite', :podspec => 'https://raw.githubusercontent.com/wangwanjie/Lumen/v0.3.6/LumenLite.podspec'</code></pre></div>
+          <div class="code"><div class="code-bar"><span>Podfile</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>pod 'LumenLite', :podspec => 'https://raw.githubusercontent.com/wangwanjie/Lumen/v0.3.8/LumenLite.podspec'</code></pre></div>
           <div class="code"><div class="code-bar"><span>Swift</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>import LumenLite
 
 let options = LumenLite.Options()
@@ -3726,7 +3748,7 @@ LumenLite.startAutoExportOnScreenshot(directory: LumenLite.defaultDirectory, tar
         <div class="cap"><dt>2D / 3D 画布</dt><dd>Metal 渲染，可调层间距，间距测量。</dd></div>
         <div class="cap"><dt>SwiftUI 视图树</dt><dd>控件、修饰符链与 <code>@State</code> 值。</dd></div>
         <div class="cap"><dt>时间轴</dt><dd>回看每次层级变化，比较两个时间点。</dd></div>
-        <div class="cap"><dt>设计稿对比</dt><dd>叠加参考图，给出还原度。</dd></div>
+        <div class="cap"><dt>设计稿对比</dt><dd>参考图对照任意图层，给出还原度。</dd></div>
         <div class="cap"><dt>无障碍检查</dt><dd>按 VoiceOver 顺序列出元素与 traits。</dd></div>
         <div class="cap"><dt>外观覆盖</dt><dd>运行时切深色、大字号、从右到左。</dd></div>
         <div class="cap"><dt>.lumen 归档</dt><dd>完整快照存成单个文件，离线打开；也能打开 .lookin 与 .viewhierarchy。</dd></div>

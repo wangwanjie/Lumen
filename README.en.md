@@ -44,14 +44,15 @@ Lumen inspects the view hierarchy of a running app and exposes the same capabili
 | Audit | Finds small touch targets, truncated text, low contrast, occlusion, ambiguous layout, missing accessibility, masks that hide content entirely or leave only a sliver visible, and more, with causes and suggested fixes; export reports, tune thresholds, gate CI. CLI: `lumen audit` |
 | Timeline | Every hierarchy change while connected is recorded; browse past snapshots and compare any two points in time |
 | Snapshot comparison | From Debug › Compare or the Compare panel at the bottom, pick a `.lumen`, `.lookin` or `.viewhierarchy` archive, or set the current hierarchy or a timeline revision as the baseline; later hierarchies are compared against it continuously. The outline badges added, removed and changed nodes, the canvas tints differences and draws removed nodes as dashed ghosts, and the panel lists every difference with jump-to-node and copy-as-text; drawn-content-only changes can be ignored |
-| Design comparison | Overlay a reference image on the canvas (overlay / difference modes, adjustable opacity), align it to a window and get a match score |
+| Design comparison | Overlay a reference image on the canvas (overlay / difference modes, adjustable opacity) and compare it with any layer: the image is stretched over the layer's frame and compared with the layer, its subviews and everything drawn behind it, giving a match score; choose a layer with Compare with Reference in its context menu, and Locate Compared Layer selects and flashes it on the canvas; `lumen compare` and the MCP tool `lumen_compare_reference` use the same method and can output a difference heatmap |
 | Copy & export | Copy class name, Lumen selector, node description, an AI-ready prompt, the image name, a subtree as indented text; export node screenshots; open the layer image or each image a node holds (image, highlighted, background, replacement, layer bitmap, at native pixels) in Preview |
 | Auto refresh | Manual by default; optionally refresh on an interval or whenever the app reports hierarchy changes. When on, the toolbar button is highlighted with its status and flashes on each applied change; while you click, drag, scroll or edit, new hierarchies go to the timeline and replace the view once you stop |
 | Selector queries | CSS-like syntax: class names, `#identifier`, `[text*="Login"]`, `:visible`, descendant / child combinators |
 | `.lumen` archives | Save the hierarchy, all node details and textures into one `.lumen` file (File → Export Snapshot… or `lumen archive save`); open it offline in the app, or query, audit and diff it from the CLI |
+| Open other hierarchy files | Open `.lookin` files and `.viewhierarchy` files exported by Xcode's Debug View Hierarchy (Open panel, drag into the window or double-click in Finder); they are converted into a Lumen snapshot for offline viewing: hierarchy, class names and inheritance, geometry, visibility, colors, text, view controllers, attributes and screenshots. Large files show progress and can be cancelled with Esc; dropping a file while inspecting a live app asks before replacing it. File › Open Recent and the empty-state page list recently opened or saved snapshots and archives for one-click reopening; moved or deleted files drop off the list |
 | JSON snapshots & diff | `lumen snapshot save` writes a JSON hierarchy snapshot (`lumen.snapshot` format); diff it against another snapshot or the live UI (usable as a CI assertion) |
 | Command line | `lumen` covers app discovery (this Mac, USB devices, LAN), hierarchy, queries, node details, screenshots, snapshots and archives, audits, live editing, source lookup and injection |
-| AI assistants | `lumen mcp` runs as an MCP server with tools for hierarchy, queries, node details, screenshots, snapshot diffs, audits, hit-testing, constraints, accessibility, attribute editing, method calls, appearance overrides, source lookup and app log queries; `lumen_get_node` lists the images a node holds under `[images]` and `lumen_screenshot image=<slot>` reads an original image; `lumen_capture_events` records real touches, hit paths and gesture state changes while the user reproduces a problem, and `lumen_interaction_regions` lists every tappable area |
+| AI assistants | `lumen mcp` runs as an MCP server with tools for hierarchy, queries, node details, screenshots, snapshot diffs, audits, hit-testing, constraints, accessibility, attribute editing, method calls, appearance overrides, source lookup and app log queries; `lumen_get_node` lists the images a node holds under `[images]` and `lumen_screenshot image=<slot>` reads an original image; `lumen_capture_events` records real touches, hit paths and gesture state changes while the user reproduces a problem, `lumen_interaction_regions` lists every tappable area, and `lumen_compare_reference` measures how closely a node matches a design mockup and returns a difference heatmap |
 | Target picker | Debuggable apps appear as cards grouped by platform and device, labelled USB / Wi-Fi / LAN / Simulator / This Mac, with a preview of the main window; when an app has several windows (debug-tool windows, floating buttons, overlays), the main window is inferred from generic signals such as the window the app declares as main, visibility, window level and content, and the card preview, default outline expansion, reference image, MCP screenshots and hit-testing all use it; when one process runs both a linked and an injected server, it is listed once |
 | Background handling | Shows a notice with retry when the target app moves to the background or is suspended, and reloads the hierarchy and textures automatically once it is back |
 | Disconnect snapshot | Debug ▸ Disconnect (⌘.) disconnects on demand. When the target app quits, crashes or drops off the network, the last hierarchy, the details already read and the textures stay on screen read-only and can be saved as a `.lumen` snapshot; Lumen switches back to live once the same app reappears |
@@ -107,7 +108,7 @@ In Xcode choose File → Add Package Dependencies, enter `https://github.com/wan
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/wangwanjie/Lumen.git", from: "0.3.6"),
+    .package(url: "https://github.com/wangwanjie/Lumen.git", from: "0.3.8"),
 ],
 targets: [
     .target(name: "MyApp", dependencies: [
@@ -147,7 +148,7 @@ SwiftPM links dependencies in every configuration, so Release builds still link 
 ### 3. CocoaPods (Debug only)
 
 ```ruby
-pod 'LumenServer', :podspec => 'https://raw.githubusercontent.com/wangwanjie/Lumen/v0.3.6/LumenServer.podspec', :configurations => ['Debug']
+pod 'LumenServer', :podspec => 'https://raw.githubusercontent.com/wangwanjie/Lumen/v0.3.8/LumenServer.podspec', :configurations => ['Debug']
 ```
 
 The code is the same as above (Swift: `import LumenServer` and `LumenServer.start()` inside `#if DEBUG`; Objective-C: `@import LumenServer;` then `[LumenServer start]`).
@@ -214,7 +215,8 @@ LumenLite is a lightweight export library you can ship in Release builds. When c
 - **Works only when exporting**: capture and rendering run on the main thread (about 50 ms for a typical 150-node screen), PNG encoding and file writes on a background queue; a typical archive is about 1 MB.
 - **Privacy**: text in secure text fields is always masked; `redactsText` masks all text, and `includesTextures = NO` exports only the hierarchy and properties.
 - **Scope**: UIKit UI on iOS 12+ (iOS 15+ via SPM) and Mac Catalyst, from Objective-C or Swift; SwiftUI hosting views are exported as regular views (their screenshots are included).
-- **Size under control**: hierarchy and details are stored compressed and identical textures are stored once; `textureScale` sets the screenshot resolution (1x / 2x / 3x) and `maxTotalTexturePixels` caps peak memory during export.
+- **Size under control**: hierarchy and details are stored compressed and identical textures are stored once; `textureScale` sets the screenshot resolution (1x / 2x / 3x) and `maxTotalTexturePixels` caps the total texture pixels, with the budget going first to visible, topmost nodes.
+- **Low peak memory**: by default (`textureBuffering = Compressed`) each texture is handed to a background LZ4 compressor and its bitmap released right after rendering, so the peak is roughly the compressed data plus the bitmaps in flight (`maxInFlightCompressionBytes`, 16 MB by default); the result's `peakTextureMemoryBytes` reports the measured peak.
 - **Open archives with the same or a newer Lumen.app** (LumenLite writes archive format version 2).
 
 It ships as a prebuilt static `LumenLite.xcframework` (iOS device, simulator, Mac Catalyst); choose Do Not Embed.
@@ -228,7 +230,7 @@ Swift Package Manager: add `https://github.com/wangwanjie/Lumen.git` and add the
 CocoaPods (all configurations, including Release):
 
 ```ruby
-pod 'LumenLite', :podspec => 'https://raw.githubusercontent.com/wangwanjie/Lumen/v0.3.6/LumenLite.podspec'
+pod 'LumenLite', :podspec => 'https://raw.githubusercontent.com/wangwanjie/Lumen/v0.3.8/LumenLite.podspec'
 ```
 
 You can also download `LumenLite_v<version>.xcframework.zip` from [Releases](https://github.com/wangwanjie/Lumen/releases/latest), unzip it and drag it into your project.
@@ -332,7 +334,7 @@ extension NSObject {
 
 ## AI assistants (MCP)
 
-`lumen mcp` runs a [Model Context Protocol](https://modelcontextprotocol.io) server with tools to list and select apps, read the hierarchy, run selector queries, find text, read node details, take screenshots, diff snapshots, audit, hit-test, inspect constraints and accessibility, edit attributes, invoke methods, override appearance, locate source code and query app logs (`lumen_get_logs`: filter by text / regex / level / subsystem, read incrementally with a `since` cursor, wait for new entries, include logs from the process before a restart or crash), trace real input events (`lumen_capture_events`: start → let the user reproduce → read → stop) and list tappable regions (`lumen_interaction_regions`).
+`lumen mcp` runs a [Model Context Protocol](https://modelcontextprotocol.io) server with tools to list and select apps, read the hierarchy, run selector queries, find text, read node details, take screenshots, diff snapshots, audit, hit-test, inspect constraints and accessibility, edit attributes, invoke methods, override appearance, locate source code and query app logs (`lumen_get_logs`: filter by text / regex / level / subsystem, read incrementally with a `since` cursor, wait for new entries, include logs from the process before a restart or crash), trace real input events (`lumen_capture_events`: start → let the user reproduce → read → stop), list tappable regions (`lumen_interaction_regions`) and measure how closely a node matches a design mockup (`lumen_compare_reference`: same numbers as the app's reference panel, optionally with a difference heatmap).
 
 Claude Code:
 
@@ -399,6 +401,7 @@ sudo ln -sf /Applications/Lumen.app/Contents/Helpers/lumen /usr/local/bin/lumen
 | `lumen snapshot diff before.json --exit-code` | Diff against the live UI; exit code 1 when different |
 | `lumen archive save current.lumen` | Save a full archive (hierarchy, node details, textures) that the app opens offline |
 | `lumen audit --fail-on error` | Audit the UI; exit code 1 when error-level findings exist |
+| `lumen compare 12 design.png [--diff-out diff.png]` | Measure how closely a node matches a design mockup (same method as the app's reference panel); optionally save a difference heatmap |
 | `lumen set 12 UIView.alpha 0.5` | Change an attribute at runtime |
 | `lumen events --watch` | Stream the real touch / mouse events the app receives: hit path, responder chain and gesture state changes (`--duration <seconds>` to stop automatically) |
 | `lumen launch --mac <App> [--resign]` | Launch with zero-change injection; add `--resign` to launch a re-signed copy of a third-party Hardened Runtime app |
