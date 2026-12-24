@@ -3,15 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Lumen：iOS / macOS 界面调试工具</title>
-  <meta name="description" content="Lumen：3D 分层查看 iOS / tvOS / visionOS / macOS App 的界面层级，实时修改属性，并提供命令行与 MCP 接口。">
+  <title>Lumen：iOS / macOS 界面调试工具，3D 查看视图层级</title>
+  <meta name="description" content="Lumen 是免费的 iOS / macOS 界面调试工具：3D 分层查看运行中 App 的视图层级，实时改属性，排查点击无反应、遮挡与布局问题，内置 MCP 供 Claude Code、Codex、Cursor 调用。支持 UIKit、SwiftUI、AppKit。">
+  <link rel="canonical" href="https://lumen.vanjay.cn/">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#141518" media="(prefers-color-scheme: dark)">
-  <meta property="og:title" content="Lumen：iOS / macOS 界面调试工具">
-  <meta property="og:description" content="3D 分层查看运行中 App 的界面层级，实时修改属性，并通过 MCP 交给 AI 助手。">
-  <meta property="og:image" content="assets/screens/lumen-3d-dark.webp">
-  <link rel="icon" href="assets/AppIcon.png">
+  <!-- 分享卡片：抓取方不解析相对地址，图片与网址都写完整 -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lumen">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:url" content="https://lumen.vanjay.cn/">
+  <meta property="og:title" content="Lumen：把运行中的界面，一层层拆开看">
+  <meta property="og:description" content="免费的 iOS / macOS 界面调试工具。3D 查看视图层级，实时改属性，也能交给 AI 助手排查。">
+  <meta property="og:image" content="https://lumen.vanjay.cn/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lumen 把一个旅行 App 的页面拆成多层，一条看不见的提示盖在预订按钮上">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/icon-128.png">
+  <link rel="apple-touch-icon" href="assets/AppIcon.png">
+  <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Lumen", "url": "https://lumen.vanjay.cn/", "image": "https://lumen.vanjay.cn/assets/og.jpg", "applicationCategory": "DeveloperApplication", "operatingSystem": "macOS 14+", "softwareVersion": "0.3.8", "description": "iOS / macOS 界面调试工具：3D 分层查看视图层级，实时修改属性，内置命令行与 MCP。", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}}
+  </script>
   <script>
     // 首屏渲染前应用外观：默认跟随系统；用户选过“浅色 / 深色 / 跟随系统”时按 localStorage 的 lumen-theme 恢复
     (function () {
@@ -364,6 +378,20 @@
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
+    }
+    .nowrap {
+      white-space: nowrap;
+    }
+    .cta-row.cta-phone {
+      display: none;
+    }
+    @media (max-width: 760px) and (hover: none) and (pointer: coarse) {
+      .hero-text .cta-row {
+        display: none;
+      }
+      .hero-text .cta-row.cta-phone {
+        display: flex;
+      }
     }
     .meta-row {
       display: flex;
@@ -1018,6 +1046,50 @@
       color: var(--text-3);
     }
     /* 视频章节：编号是真实的播放顺序 */
+    .film figcaption a {
+      margin-left: auto;
+    }
+    /* 更早的更新：收起时只占一行 */
+    .history {
+      border-top: 1px solid var(--line);
+    }
+    .history > summary {
+      cursor: pointer;
+      padding: 28px 0;
+      list-style: none;
+    }
+    .history > summary::-webkit-details-marker {
+      display: none;
+    }
+    .history > summary .wrap {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      color: var(--text-2);
+    }
+    .history > summary b {
+      color: var(--text);
+      font-size: 20px;
+    }
+    .history > summary b::after {
+      content: "";
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      margin: 0 4px 4px 12px;
+      border: solid var(--accent);
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+    .history[open] > summary b::after {
+      transform: rotate(-135deg);
+      margin-bottom: 0;
+    }
+    .history > summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -4px;
+    }
     .film-chapters {
       display: flex;
       flex-wrap: wrap;
@@ -2775,15 +2847,15 @@
 <header class="site-header" id="top">
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="Lumen 首页">
-      <img src="assets/AppIcon.png" alt="" width="28" height="28">
+      <img src="assets/icon-128.png" alt="" width="28" height="28">
       Lumen
     </a>
     <nav class="nav-links" aria-label="页面导航">
-      <a href="#tour">宣传片</a>
-      <a href="#new">新特性</a>
+      <a href="#tour">演示</a>
       <a href="#features">功能</a>
-      <a href="#start">上手</a>
       <a href="#ai">AI 助手</a>
+      <a href="#start">上手</a>
+      <a href="#new">新特性</a>
       <a href="#privacy">隐私</a>
       <a href="#sponsor">赞助</a>
       <a href="https://github.com/wangwanjie/Lumen/releases" target="_blank" rel="noopener">更新记录<svg class="ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
@@ -2818,6 +2890,11 @@
           <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>下载 Lumen <small>Apple 芯片</small>
         </a>
         <a class="btn btn-secondary" href="https://github.com/wangwanjie/Lumen/releases/latest/download/Lumen_x86_64.dmg">Intel 版</a>
+      </div>
+      <!-- 手机访客装不了 dmg：改为看演示、把网址带到 Mac 上 -->
+      <div class="cta-row cta-phone">
+        <a class="btn btn-primary" href="#tour">看 40 秒演示</a>
+        <button class="btn btn-secondary" type="button" id="copy-site">复制网址，去 Mac 下载</button>
       </div>
       <ul class="meta-row">
         <li>免费使用</li>
@@ -2943,35 +3020,232 @@
     </div>
   </section>
 
-  <!-- ================= 宣传片：一分半看完 Lumen 能做什么（AI 接入、拖入 ipa、多平台、检查器、控制台、SwiftUI、性能与诊断） ================= -->
+  <!-- ================= 演示短片：用一个真实问题走完“发现、定位、修改”，与社媒发布的是同一条 ================= -->
   <section class="section release" id="tour" aria-labelledby="tour-title">
     <div class="wrap">
       <div class="release-head">
         <div class="section-head">
-          <h2 id="tour-title">一分半钟，看完 Lumen 能做什么</h2>
-          <p>为 AI 编程准备好的界面调试器：内置 MCP 与命令行，Claude Code、Codex、Cursor 一行命令接入；模拟器、真机、Mac 应用、第三方 ipa 都能调。</p>
+          <h2 id="tour-title">按钮点了没反应？40 秒看它怎么查</h2>
+          <p>拆开界面，找到那层看不见的视图，关掉它的触摸，App 里立刻恢复。同样的排查也可以直接交给 AI 助手。</p>
         </div>
       </div>
 
       <figure class="film">
         <div class="film-frame">
-          <video controls playsinline preload="none" poster="assets/video/lumen-tour-poster.jpg" aria-label="Lumen 宣传片：AI 通过 MCP 调用 Lumen 排查界面问题、拖入第三方 ipa 调试、多平台支持、属性面板、控制台、SwiftUI、性能与诊断">
-            <source src="assets/video/lumen-tour.mp4" type="video/mp4">
+          <video controls playsinline preload="none" poster="assets/video/lumen-short-poster.jpg" aria-label="Lumen 演示短片：预订按钮点击无反应，用 3D 分层找到盖在上面的透明提示条，点击诊断确认后关闭它的触摸，再演示 AI 助手通过 MCP 完成同样的排查">
+            <source src="assets/video/lumen-short.mp4" type="video/mp4">
           </video>
         </div>
         <figcaption>
-          <span>宣传片 · 有背景音乐</span>
-          <ol class="film-chapters">
-            <li>AI 接入（MCP）</li>
-            <li>拖入第三方 ipa</li>
-            <li>多平台支持</li>
-            <li>属性面板</li>
-            <li>控制台</li>
-            <li>SwiftUI</li>
-            <li>性能与诊断</li>
-          </ol>
+          <span>演示短片，有背景音乐</span>
+          <a href="assets/video/lumen-tour.mp4" target="_blank" rel="noopener">看完整版宣传片（1 分 42 秒）</a>
         </figcaption>
       </figure>
+    </div>
+  </section>
+
+  <!-- ================= 真实 App 截图：全宽 ================= -->
+  <section class="shot-sec" id="features" aria-labelledby="shot-title">
+    <div class="wrap section-head" style="margin-bottom:36px">
+      <h2 id="shot-title">看清、改动、<span class="nowrap">诊断，</span>一个窗口完成</h2>
+      <p>首屏的模型照着这一屏画。连上运行中的 App，层级、3D 画布与检查器同屏，指向任一标注看它对应的部件。</p>
+    </div>
+    <div class="anno-stage">
+      <figure class="anno-object">
+        <img class="shot-light" src="assets/screens/lumen-3d-light.webp" width="2560" height="1600" alt="Lumen 浅色界面：左侧层级树选中 UILabel“京都”，中间 3D 画布把“京都”行程页一层层展开，右侧几何读数卡显示 76 × 47 与四边距离，底部状态栏显示加载完成 0.60 s、190 个节点">
+        <img class="shot-dark" src="assets/screens/lumen-3d-dark.webp" width="2560" height="1600" alt="Lumen 深色界面：3D 分层展开“京都”行程页，选中 UILabel“京都”，几何读数卡 76 × 47" loading="lazy">
+      </figure>
+
+      <!-- 引线：坐标系 1360 × 720；截图占 x 200–1160、y 20–620。锚点 = 截图内部件的真实位置 -->
+      <svg class="anno-leaders" viewBox="0 0 1360 720" preserveAspectRatio="none" aria-hidden="true">
+        <g data-k="1" style="color:var(--accent)">
+          <polyline class="l-sel" points="281.6,536 192,536" pathLength="1"/>
+          <circle class="dot-sel" cx="281.6" cy="536" r="3"/><circle class="ring" cx="281.6" cy="536" r="9"/>
+        </g>
+        <g data-k="2" style="color:var(--accent)">
+          <polyline class="l-sel" points="545.6,189.4 192,189.4" pathLength="1"/>
+          <circle class="dot-sel" cx="545.6" cy="189.4" r="3"/><circle class="ring" cx="545.6" cy="189.4" r="9"/>
+        </g>
+        <g data-k="3" style="color:var(--measure)">
+          <polyline class="l-mea" points="1097.6,174.8 1168,174.8" pathLength="1"/>
+          <circle class="dot-mea" cx="1097.6" cy="174.8" r="3"/><circle class="ring" cx="1097.6" cy="174.8" r="9"/>
+        </g>
+        <g data-k="4" style="color:var(--accent)">
+          <polyline class="l-sel" points="1092.8,347 1168,347" pathLength="1"/>
+          <circle class="dot-sel" cx="1092.8" cy="347" r="3"/><circle class="ring" cx="1092.8" cy="347" r="9"/>
+        </g>
+        <g data-k="5" style="color:var(--accent)">
+          <polyline class="l-sel" points="687.2,591.2 687.2,646" pathLength="1"/>
+          <circle class="dot-sel" cx="687.2" cy="591.2" r="3"/><circle class="ring" cx="687.2" cy="591.2" r="9"/>
+        </g>
+        <g data-k="6" style="color:var(--measure)">
+          <polyline class="l-mea" points="912.8,611.6 912.8,646" pathLength="1"/>
+          <circle class="dot-mea" cx="912.8" cy="611.6" r="3"/><circle class="ring" cx="912.8" cy="611.6" r="9"/>
+        </g>
+      </svg>
+
+      <!-- 规格块：位置 = 引线末端（百分比，相对舞台） -->
+      <div class="anno-spec" data-k="2" tabindex="0" style="left:0.6%;top:25.4%;--k:0"><b><i>1</i>3D 画布</b>图层逐层展开<span class="v">层间距可调</span><span class="v on-light">缩放 69%</span><span class="v on-dark">缩放 74%</span></div>
+      <div class="anno-spec" data-k="1" tabindex="0" style="left:0.6%;top:74.4%;--k:1"><b><i>2</i>层级树</b><span class="v">190 个节点</span><span class="v s">UILabel “京都”</span></div>
+      <div class="anno-spec" data-k="3" tabindex="0" style="left:86.2%;top:23.6%;--k:2"><b><i>3</i>几何读数卡</b><span class="v s">76 × 47</span><span class="v">父 UIStackView 76 × 66</span><span class="v m">上 0　左 0</span><span class="v m">右 0　下 19</span></div>
+      <div class="anno-spec" data-k="4" tabindex="0" style="left:86.2%;top:48.2%;--k:3"><b><i>4</i>属性检查器</b>UILabel 12 项，可直接改<span class="v">text 京都</span><span class="v">font .SFNS-Heavy 40.0</span></div>
+      <div class="anno-spec" data-k="5" tabindex="0" style="left:50.53%;top:89.7%;width:16%;--k:4"><b><i>5</i>路径栏</b><span class="v">… › UIStackView › UILabel</span></div>
+      <div class="anno-spec" data-k="6" tabindex="0" style="left:67.12%;top:89.7%;width:16%;--k:5"><b><i>6</i>状态栏</b><span class="v m on-light">加载完成 0.60 s</span><span class="v m on-dark">加载完成 0.59 s</span><span class="v">190 个节点</span></div>
+
+      <!-- 窄屏：编号标记，位置与引线锚点相同（相对截图） -->
+      <span class="anno-marker" style="left:36%;top:28.2%" aria-hidden="true">1</span>
+      <span class="anno-marker" style="left:8.5%;top:86%" aria-hidden="true">2</span>
+      <span class="anno-marker m" style="left:93.5%;top:25.8%" aria-hidden="true">3</span>
+      <span class="anno-marker" style="left:93%;top:54.5%" aria-hidden="true">4</span>
+      <span class="anno-marker" style="left:50.75%;top:95.2%" aria-hidden="true">5</span>
+      <span class="anno-marker m" style="left:74.25%;top:96.5%" aria-hidden="true">6</span>
+    </div>
+
+    <!-- 窄屏图例：替代引线 -->
+    <ol class="anno-legend" aria-label="截图标注">
+      <li><span class="n">1</span><div><b>3D 画布</b><span>图层逐层展开，层间距可调</span></div></li>
+      <li><span class="n">2</span><div><b>层级树</b><span>190 个节点，选中 UILabel “京都”</span></div></li>
+      <li><span class="n m">3</span><div><b>几何读数卡</b><span>76 × 47，下边距 19</span></div></li>
+      <li><span class="n">4</span><div><b>属性检查器</b><span>UILabel 12 项，可直接改</span></div></li>
+      <li><span class="n">5</span><div><b>路径栏</b><span>… › UIStackView › UILabel</span></div></li>
+      <li><span class="n m">6</span><div><b>状态栏</b><span><span class="on-light">加载完成 0.60 s</span><span class="on-dark">加载完成 0.59 s</span>，190 个节点</span></div></li>
+    </ol>
+    <div class="wrap anno-foot">
+      <ul class="platforms" aria-label="支持的平台">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>iOS / iPadOS</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-tv"/></svg>tvOS</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-vision"/></svg>visionOS</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-mac"/></svg>macOS AppKit</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-swift"/></svg>SwiftUI</li>
+        </ul>
+    </div>
+  </section>
+
+  <!-- ================= 操作与结果：三段小演示 ================= -->
+  <section class="section demos" aria-label="三个常用操作">
+    <div class="wrap">
+      <!-- 演示 1：改属性 -->
+      <div class="demo">
+        <div class="demo-text">
+          <h3>选中任意视图，属性立刻可改</h3>
+          <p>检查器按类分组列出属性，改完 App 里马上生效，不用重新编译。右边就是那层“京都”，试着改一下。</p>
+          <ul class="ticks">
+            <li><span><strong>拖动微调</strong>数值、取色、改文本，修改可撤销</span></li>
+            <li><span><strong>看清来历</strong>继承链、所属 ViewController、实例变量名</span></li>
+            <li><span><strong>调用方法</strong>在控制台调用节点、layer 或 VC 上的方法</span></li>
+          </ul>
+        </div>
+        <div class="panel">
+          <div class="panel-bar"><span class="mono">UILabel #36</span><button type="button" class="btn btn-ghost" id="edit-reset">撤销修改</button></div>
+          <div class="edit-demo">
+            <div class="edit-view">
+              <div class="ev-head">
+                <div class="ev-stack">
+                  <div class="ev-label" id="ev-label">京都</div>
+                  <div class="ev-sub">日本 · 5 晚</div>
+                </div>
+              </div>
+            </div>
+            <div class="edit-props">
+              <label class="prop"><span>text</span><input type="text" id="p-text" value="京都" maxlength="8"></label>
+              <div class="prop"><span>font</span>
+                <div class="rv"><input type="range" id="p-size" min="24" max="48" step="1" value="40" aria-label="字号"><output class="mono" id="p-size-out" for="p-size">40.0</output></div>
+              </div>
+              <div class="prop"><span>alpha</span>
+                <div class="rv"><input type="range" id="p-alpha" min="0.2" max="1" step="0.05" value="1" aria-label="alpha"><output class="mono" id="p-alpha-out" for="p-alpha">1</output></div>
+              </div>
+              <div class="prop"><span>textColor</span>
+                <div class="swatches" role="group" aria-label="textColor">
+                  <button type="button" data-color="#FFFFFF" aria-pressed="true" aria-label="#FFFFFF"><i style="background:#fff"></i></button>
+                  <button type="button" data-color="#FFE3B8" aria-pressed="false" aria-label="#FFE3B8"><i style="background:#ffe3b8"></i></button>
+                  <button type="button" data-color="#1C1C1E" aria-pressed="false" aria-label="#1C1C1E"><i style="background:#1c1c1e"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="cmd-line mono" id="cmd-line">$ lumen set 36 UIView.alpha <b id="cmd-alpha">1</b></div>
+        </div>
+      </div>
+
+      <!-- 演示 2：审计 -->
+      <div class="demo">
+        <div class="demo-text">
+          <h3>一键审计，问题直接标在画布上</h3>
+          <p>文字截断、对比度不足、触控区域过小、遮挡、无障碍缺失，逐条列出并定位到视图。点右侧一条，画布上对应的框会亮起。</p>
+          <ul class="ticks">
+            <li><span><strong>点击诊断</strong>某一点命中了谁、其他视图为何被跳过</span></li>
+            <li><span><strong>约束诊断</strong>Auto Layout 歧义与优先级一目了然</span></li>
+            <li><span><strong>可进 CI</strong>导出报告，按阈值判定构建失败</span></li>
+          </ul>
+        </div>
+        <div class="panel">
+          <div class="panel-bar"><span>审计</span><button type="button" class="btn btn-secondary" id="audit-run">重新审计</button></div>
+          <div class="audit-demo">
+            <div class="audit-view" id="audit-view">
+              <div class="scan" aria-hidden="true"></div>
+              <div class="av-card">
+                <div style="font-weight:700;font-size:16px">12月5日 - 12月10日</div>
+                <div style="display:flex;gap:6px;margin-top:8px">
+                  <span style="background:#a65f08;font-size:12px;font-weight:600;padding:2px 8px;border-radius:4px">美食</span>
+                  <span style="background:#5865e0;font-size:12px;font-weight:600;padding:2px 8px;border-radius:4px">人文</span>
+                  <span id="av-tag" style="background:#8fd49b;color:#d9f2de;font-size:12px;font-weight:600;padding:2px 8px;border-radius:4px">徒步</span>
+                </div>
+                <svg id="av-star" viewBox="0 0 24 24" width="16" height="16" style="position:absolute;right:16px;top:16px" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6-4.5-4.2 6.1-.8z" fill="#f1a630"/></svg>
+              </div>
+              <div class="av-card">
+                <div style="font-weight:700">行程安排</div>
+                <div style="margin-top:8px;font-size:12px;color:#a9a9ae">第 1 天</div>
+                <span class="av-trunc" id="av-trunc">抵达 · 入住町家</span>
+                <div style="font-size:13px;color:#b9b9be">下午逛锦市场，晚上祇园散步</div>
+              </div>
+              <div class="av-mark" data-mark="trunc" style="--mk:#d13438"><i>截断</i></div>
+              <div class="av-mark side-b" data-mark="contrast" style="--mk:#a65f08"><i>对比度</i></div>
+              <div class="av-mark side-l" data-mark="touch" style="--mk:#6d50dc"><i>触控区域</i></div>
+            </div>
+            <ul class="audit-list" id="audit-list">
+              <li><button type="button" data-target="trunc" style="--mk:#d13438" aria-pressed="false"><span>文本被截断<small>UILabel “抵达 · 入住町…”</small></span></button></li>
+              <li><button type="button" data-target="contrast" style="--mk:#a65f08" aria-pressed="false"><span>文字对比度不足<small>标签“徒步”</small></span></button></li>
+              <li><button type="button" data-target="touch" style="--mk:#6d50dc" aria-pressed="false"><span>触控区域过小<small>评分星标</small></span></button></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 演示 3：AI -->
+      <div class="demo">
+        <div class="demo-text">
+          <h3>让 AI 助手亲眼看到你的界面</h3>
+          <p>内置 MCP 服务，Claude Code、Codex、Cursor 能读层级、截图、审计、改属性，再回到源码修复。</p>
+          <ul class="ticks">
+            <li><span><strong>一行命令接入</strong>Claude Code、Codex、ChatGPT、Cursor</span></li>
+            <li><span><strong>选择器查询</strong><code>UIButton[text*="登录"]:visible</code></span></li>
+            <li><span><strong>命令行同样可用</strong>脚本与 CI 直接调用 <code>lumen</code></span></li>
+          </ul>
+        </div>
+        <div class="panel" role="img" aria-label="AI 助手调用 Lumen 工具排查按钮无响应的示意">
+          <div class="panel-bar"><span class="mono">claude — MyApp</span><button type="button" class="btn btn-secondary" id="term-play">重放</button></div>
+          <div class="term-body mono" id="term-body">
+            <p class="t-user">「忘记密码」按钮点了没反应，查一下原因</p>
+            <p class="t-tool"><b>lumen_find_text</b> "忘记密码" → #212 UIButton</p>
+            <p class="t-tool"><b>lumen_hit_test</b> (196, 540) → #198 UIView</p>
+            <p class="t-tool"><b>lumen_get_node</b> #198 alpha 0.01, 覆盖按钮</p>
+            <p class="t-tool"><b>lumen_locate_source</b> → LoginView.swift:88</p>
+            <p class="t-ans">按钮被一个几乎透明的 <code>UIView</code> 盖住了。它在 <code>LoginView.swift:88</code> 创建，设置 <code>isUserInteractionEnabled = false</code> 即可。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 功能截图：接入目标与调试能力 ================= -->
+  <section class="section release" id="gallery" aria-labelledby="gallery-title">
+    <div class="wrap">
+      <div class="release-head">
+        <div class="section-head">
+          <h2 id="gallery-title">模拟器、真机、Mac 应用，都能连</h2>
+          <p>选中目标就能开始调试，层级再大也保持流畅，每次改动都有记录。</p>
+        </div>
+      </div>
 
       <!-- 功能截图墙：分组网格，点开在页内图片浏览器里看大图（无 JS 时退回为打开原图） -->
       <div class="shot-group">
@@ -2998,6 +3272,241 @@
     </div>
   </section>
 
+  <!-- ================= 上手与接入（文档式） ================= -->
+  <section class="section" id="start" aria-labelledby="start-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="start-title">三步连上你的 App</h2>
+        <p>采集端 <code>LumenServer</code> 只进 Debug 构建，发布包里没有它。</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <span class="n" aria-hidden="true">1</span>
+          <h3>下载安装</h3>
+          <p>按芯片选择安装包，拖进「应用程序」。不确定芯片时看「关于本机」。</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://github.com/wangwanjie/Lumen/releases/latest/download/Lumen_arm64.dmg"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Apple 芯片</a>
+            <a class="btn btn-secondary" href="https://github.com/wangwanjie/Lumen/releases/latest/download/Lumen_x86_64.dmg">Intel</a>
+          </div>
+        </li>
+        <li>
+          <span class="n" aria-hidden="true">2</span>
+          <h3>接入 App</h3>
+          <p>四种方式任选：SPM、CocoaPods、一键脚本，或不改工程直接注入启动。Swift、Objective-C、SwiftUI、AppKit 都支持。</p>
+        </li>
+        <li>
+          <span class="n" aria-hidden="true">3</span>
+          <h3>打开 Lumen</h3>
+          <p>启动被调试的 App，Lumen 自动发现并连接。模拟器、Mac App、USB 真机都无需配置。</p>
+        </li>
+      </ol>
+
+      <div class="doc">
+        <aside class="doc-aside">
+          <h3>接入方式</h3>
+          <p>不想改依赖时，推荐一键脚本：只改本机 Debug 配置，可原样撤销。</p>
+          <ul class="connect-list">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-mac"/></svg><span><strong>模拟器与本机</strong>启动后自动发现</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-usb"/></svg><span><strong>USB 真机</strong>插线并信任此电脑即可</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-wifi"/></svg><span><strong>局域网</strong>需显式开启，见“局域网连接设置”</span></li>
+          </ul>
+        </aside>
+        <div class="tabs">
+          <div class="tablist" role="tablist" aria-label="接入方式">
+            <button type="button" role="tab" id="tab-spm" aria-controls="panel-spm" aria-selected="true">Swift Package</button>
+            <button type="button" role="tab" id="tab-pods" aria-controls="panel-pods" aria-selected="false" tabindex="-1">CocoaPods</button>
+            <button type="button" role="tab" id="tab-setup" aria-controls="panel-setup" aria-selected="false" tabindex="-1">一键脚本</button>
+            <button type="button" role="tab" id="tab-launch" aria-controls="panel-launch" aria-selected="false" tabindex="-1">注入启动</button>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-spm" aria-labelledby="tab-spm">
+            <p>Xcode 中 File → Add Package Dependencies，输入 <code>https://github.com/wangwanjie/Lumen.git</code>，把 <code>LumenServer</code> 加到 App target；或写进 <code>Package.swift</code>：</p>
+            <div class="code"><div class="code-bar"><span>Package.swift</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>.package(url: "https://github.com/wangwanjie/Lumen.git", from: "0.3.8"),
+<span class="c">// target 依赖</span>
+.product(name: "LumenServer", package: "Lumen"),</code></pre></div>
+            <p>启动时调用：</p>
+            <div class="code-pair">
+              <div class="code"><div class="code-bar"><span>Swift</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>#if DEBUG
+import LumenServer
+#endif
+
+#if DEBUG
+LumenServer.start()
+#endif</code></pre></div>
+              <div class="code"><div class="code-bar"><span>Objective-C</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>#if DEBUG
+@import LumenServer;
+#endif
+
+#if DEBUG
+[LumenServer start];
+#endif</code></pre></div>
+            </div>
+            <p class="note">SPM 会在 Release 中也链接 LumenServer，<code>#if DEBUG</code> 保证它不启动。希望 Release 包完全不含采集端时，用 CocoaPods 或一键脚本。</p>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-pods" aria-labelledby="tab-pods" hidden>
+            <p>只在 Debug 配置中集成，启动代码与 SPM 相同：</p>
+            <div class="code"><div class="code-bar"><span>Podfile</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>pod 'LumenServer', :podspec => 'https://raw.githubusercontent.com/wangwanjie/Lumen/v0.3.8/LumenServer.podspec', :configurations => ['Debug']</code></pre></div>
+            <div class="code"><div class="code-bar"><span>Swift</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>#if DEBUG
+import LumenServer
+LumenServer.start()   <span class="c">// Objective-C：@import LumenServer; [LumenServer start];</span>
+#endif</code></pre></div>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-setup" aria-labelledby="tab-setup" hidden>
+            <p>在含 <code>.xcworkspace</code> / <code>.xcodeproj</code> 的工程目录运行，无需改 Podfile、Package 或写代码：</p>
+            <div class="code"><div class="code-bar"><span>Terminal</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>python3 /Applications/Lumen.app/Contents/Resources/lumen_setup.py</code></pre></div>
+            <details class="more">
+              <summary>脚本会做什么，以及常用参数</summary>
+              <div>
+                <p>只改 App target 的 Debug 配置：加一个 Run Script，构建时按平台把采集端拷进 App 的 Frameworks 并重签；在 <code>didFinishLaunching</code> / SwiftUI App 的 <code>init</code> 最前面插入加载代码。Release 构建不拷贝。所有改动带标记、可重复运行，请勿提交。</p>
+                <div class="code"><div class="code-bar"><span>Terminal</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>SETUP=/Applications/Lumen.app/Contents/Resources/lumen_setup.py
+python3 $SETUP --remove      <span class="c"># 原样撤销（切换分支前执行）</span>
+python3 $SETUP --dry-run     <span class="c"># 只打印将要做的改动</span>
+python3 $SETUP --target MyApp --configs Debug
+
+<span class="c"># CocoaPods：在 Podfile 加可提交的钩子，本机开启开关后 pod install 自动接入</span>
+python3 $SETUP --install-pod-hook
+export IntegrateLumen=true</code></pre></div>
+              </div>
+            </details>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-launch" aria-labelledby="tab-launch" hidden>
+            <p>不修改工程，把采集端直接注入启动。在 Lumen 中点工具栏的“启动调试”（⌘N），或把 <code>.app</code> / <code>.ipa</code> 拖进窗口：Mac 应用、模拟器中的 App、iOS 安装包（Apple 芯片的 Mac 上直接运行）、USB 真机都可以一键启动并自动连接。</p>
+            <div class="launch-guide">
+              <figure>
+                <img src="assets/screens/v032-launch-mac.webp" width="1400" height="1086" alt="启动调试窗口的 Mac 应用标签：左侧为最近启动，右侧以图标网格列出本机 App，上方有搜索框与列表 / 图标切换" loading="lazy">
+                <figcaption>“Mac 应用”标签的图标显示，左侧是最近启动</figcaption>
+              </figure>
+              <ol>
+                <li><strong>打开启动调试</strong>工具栏点“启动调试”或按 ⌘N，选“Mac 应用”“模拟器”“iOS 安装包”或“真机”。</li>
+                <li><strong>选中 App</strong>在图标或列表里点一下，也可以搜索名称、bundle id，或把 <code>.app</code> / <code>.ipa</code> 拖进窗口。</li>
+                <li><strong>看启动前检查</strong>需要重签时会列出影响；Electron / Chromium 副本使用独立数据目录，被 Gatekeeper 拦下的 App 改用去掉隔离标记的副本。</li>
+                <li><strong>点“启动”</strong>注入完成后自动连接。启动即退出的 App 可在“启动参数”里确认已勾选“隐藏注入库”。</li>
+              </ol>
+            </div>
+            <p>命令行同样可用：</p>
+            <div class="code"><div class="code-bar"><span>Terminal</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>LUMEN=/Applications/Lumen.app/Contents/Helpers/lumen
+$LUMEN launch --mac /Applications/SomeApp.app --resign     <span class="c"># Mac 程序（签名挡住注入时重签副本）</span>
+$LUMEN launch --simulator booted com.example.MyApp         <span class="c"># 模拟器中的 App</span>
+$LUMEN launch --ios MyApp.ipa                              <span class="c"># iOS 安装包在本机运行</span>
+$LUMEN launch --ios MyApp.ipa --device "我的 iPhone"         <span class="c"># 重签后安装到真机</span>
+$LUMEN simulators &lt;UDID&gt; --system                        <span class="c"># 列出模拟器中的用户 App 与系统 App</span>
+$LUMEN launch --simulator booted com.apple.Preferences     <span class="c"># 注入启动模拟器里的“设置”</span></code></pre></div>
+            <p class="note">真机签名使用 Xcode 中登录的 Apple ID（免费账号即可），Lumen 不接触你的密码。受 SIP 保护的系统程序与 FairPlay 加密的 App Store 应用无法注入。</p>
+          </div>
+          <details class="more">
+            <summary>局域网连接设置</summary>
+            <div>
+              <ol>
+                <li>Info.plist 设置 <code>LumenAllowsNetworkConnections = YES</code>，或调用 <code>LumenServer.start(allowsNetworkConnections: true)</code>；</li>
+                <li>在 Info.plist 中声明本地网络权限（见下）；首次运行时在设备上允许；</li>
+                <li>Lumen 设置中勾选“发现局域网设备”，命令行加 <code>--network</code>。</li>
+              </ol>
+              <div class="code"><div class="code-bar"><span>Info.plist</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>&lt;key&gt;NSLocalNetworkUsageDescription&lt;/key&gt;
+&lt;string&gt;用于 Lumen 界面调试（仅 Debug 构建）&lt;/string&gt;
+&lt;key&gt;NSBonjourServices&lt;/key&gt;
+&lt;array&gt;
+  &lt;string&gt;_lumen._tcp&lt;/string&gt;
+&lt;/array&gt;</code></pre></div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- 接入 AI 助手 -->
+      <div class="ai-block" id="ai">
+        <div class="section-head">
+          <h2>一行命令，让 AI 看见界面</h2>
+          <p><code>lumen mcp</code> 以 MCP 服务运行，读层级、截图、审计、改属性、定位源码都能交给 AI。</p>
+        </div>
+        <div class="ai-grid">
+          <div class="tabs">
+            <div class="tablist" role="tablist" aria-label="接入目标">
+              <button type="button" role="tab" id="tab-claude" aria-controls="panel-claude" aria-selected="true">Claude Code</button>
+              <button type="button" role="tab" id="tab-codex" aria-controls="panel-codex" aria-selected="false" tabindex="-1">Codex / ChatGPT</button>
+              <button type="button" role="tab" id="tab-cursor" aria-controls="panel-cursor" aria-selected="false" tabindex="-1">Cursor 等</button>
+            </div>
+            <div class="tab-panel" role="tabpanel" id="panel-claude" aria-labelledby="tab-claude">
+              <div class="code"><div class="code-bar"><span>Terminal</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>claude mcp add lumen -- /Applications/Lumen.app/Contents/Helpers/lumen mcp</code></pre></div>
+              <p>输入 <code>/mcp</code> 确认已连接；内置排查流程 <code>/mcp__lumen__lumen_ui_debug_workflow</code> 可直接使用。</p>
+            </div>
+            <div class="tab-panel" role="tabpanel" id="panel-codex" aria-labelledby="tab-codex" hidden>
+              <div class="code"><div class="code-bar"><span>Terminal</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>codex mcp add lumen -- /Applications/Lumen.app/Contents/Helpers/lumen mcp</code></pre></div>
+              <p>Codex CLI、IDE 插件与 ChatGPT 桌面 App 共用 <code>~/.codex/config.toml</code>，添加一次即可。</p>
+              <details class="more">
+                <summary>手动编辑配置 / ChatGPT 桌面 App</summary>
+                <div>
+                  <div class="code"><div class="code-bar"><span>~/.codex/config.toml</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>[mcp_servers.lumen]
+command = "/Applications/Lumen.app/Contents/Helpers/lumen"
+args = ["mcp"]</code></pre></div>
+                  <p>ChatGPT 桌面 App 也可在设置的「MCP 服务器」中添加：名称 <code>lumen</code>，类型 STDIO，命令填上面的路径，参数 <code>mcp</code>。网页版 ChatGPT 只能连接公网的远程 MCP 服务，无法使用本机 Lumen。</p>
+                </div>
+              </details>
+            </div>
+            <div class="tab-panel" role="tabpanel" id="panel-cursor" aria-labelledby="tab-cursor" hidden>
+              <div class="code"><div class="code-bar"><span>mcpServers</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>{
+  "mcpServers": {
+    "lumen": {
+      "command": "/Applications/Lumen.app/Contents/Helpers/lumen",
+      "args": ["mcp"]
+    }
+  }
+}</code></pre></div>
+            </div>
+          </div>
+          <div>
+            <h3>命令行同样好用</h3>
+            <p class="sub"><code>lumen</code> 随 App 安装，<code>--json</code> 输出稳定结构，适合脚本和 CI。</p>
+            <div class="code"><div class="code-bar"><span>Terminal</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>sudo ln -sf /Applications/Lumen.app/Contents/Helpers/lumen /usr/local/bin/lumen
+lumen apps                                    <span class="c"># 已集成的 App</span>
+lumen hierarchy --depth 4                     <span class="c"># 层级树</span>
+lumen query 'UIButton[text*="登录"]:visible' <span class="c"># 选择器查询</span>
+lumen screenshot 12 -o node.png               <span class="c"># 节点截图</span>
+lumen audit --fail-on error                   <span class="c"># 审计，出错退出码 1</span>
+lumen compare 12 design.png                   <span class="c"># 对照设计稿算还原度</span>
+lumen set 12 UIView.alpha 0.5                 <span class="c"># 运行时改属性</span></code></pre></div>
+            <p class="sub">完整命令见 <a href="https://github.com/wangwanjie/Lumen#命令行速查" target="_blank" rel="noopener">README</a>，或运行 <code>lumen help</code>。</p>
+          </div>
+        </div>
+
+        <div class="prompts-head">
+          <h3>直接复制这些提示词</h3>
+          <p>Claude Code、Codex、ChatGPT、Cursor 通用</p>
+        </div>
+        <div class="prompt-list">
+          <article class="prompt">
+            <div class="prompt-top"><h4>按钮点了没反应</h4><span class="prompt-kind">排查</span><button type="button" class="copy-btn" data-copy-from="p1"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div>
+            <blockquote id="p1">登录页的「忘记密码」按钮点了没反应。用 Lumen 查一下它是被别的视图挡住了，还是触控区域太小，告诉我原因和该改哪个文件。</blockquote>
+            <div class="tools mono">find_text  hit_test  locate_source</div>
+          </article>
+          <article class="prompt">
+            <div class="prompt-top"><h4>大字号下文字被截断</h4><span class="prompt-kind">排查</span><button type="button" class="copy-btn" data-copy-from="p2"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div>
+            <blockquote id="p2">订单详情页的价格标签在 iPhone SE 上被截断了。用 Lumen 把字号调到最大，看看还有哪些文字被截断，分析约束问题并给出修改方案。</blockquote>
+            <div class="tools mono">set_appearance  audit  get_constraints</div>
+          </article>
+          <article class="prompt">
+            <div class="prompt-top"><h4>照设计稿写页面并核对</h4><span class="prompt-kind">写页面</span><button type="button" class="copy-btn" data-copy-from="p3"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div>
+            <blockquote id="p3">按 design/profile.png 用 SwiftUI 写个人资料页。写完在模拟器里运行，用 Lumen 读取层级和截图，与设计稿对照，列出间距、字号、颜色的偏差并修正，直到和设计稿一致。</blockquote>
+            <div class="tools mono">get_hierarchy  get_node  screenshot</div>
+          </article>
+          <article class="prompt">
+            <div class="prompt-top"><h4>先在运行中试，再写进代码</h4><span class="prompt-kind">写页面</span><button type="button" class="copy-btn" data-copy-from="p4"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div>
+            <blockquote id="p4">首页的卡片看起来太挤了。用 Lumen 直接在运行中的 App 里试三组圆角、内边距和阴影的组合，每组截图给我挑，我选定后再改源码。</blockquote>
+            <div class="tools mono">query  set_attribute  screenshot</div>
+          </article>
+          <article class="prompt">
+            <div class="prompt-top"><h4>深色模式下文字看不清</h4><span class="prompt-kind">改 bug</span><button type="button" class="copy-btn" data-copy-from="p5"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div>
+            <blockquote id="p5">深色模式下设置页的分组标题看不清。用 Lumen 切到深色模式复现，找出写死颜色的地方并修复，修完重新运行再验证一遍。</blockquote>
+            <div class="tools mono">set_appearance  accessibility  locate_source</div>
+          </article>
+          <article class="prompt">
+            <div class="prompt-top"><h4>修复后做回归对比</h4><span class="prompt-kind">改 bug</span><button type="button" class="copy-btn" data-copy-from="p6"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div>
+            <blockquote id="p6">改这个 bug 之前，先用 Lumen 把当前页面存成快照 before。改完重新运行，和 before 对比，确认只有预期的视图发生了变化，再跑一遍审计确保没有新问题。</blockquote>
+            <div class="tools mono">snapshot_save  snapshot_diff  audit</div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= 0.3.8 新特性：对照设计稿、最近打开与 LumenLite 省内存 ================= -->
   <section class="section release" id="new" aria-labelledby="v038-title">
     <div class="wrap">
@@ -3018,6 +3527,10 @@
       </dl>
     </div>
   </section>
+
+  <!-- ================= 更早的版本更新：默认收起，锚点跳转时自动展开 ================= -->
+  <details class="history" id="history">
+    <summary><span class="wrap"><b>更早的更新</b><span>0.3.0 到 0.3.6：事件追踪、快照对比、图片来源、悬浮工具条、Electron 与 Qt 支持、启动调试</span></span></summary>
 
   <!-- ================= 0.3.6 新特性：对比、事件追踪与打开更多层级文件 ================= -->
   <section class="section release" id="v036" aria-labelledby="v036-title">
@@ -3272,433 +3785,7 @@
     </div>
   </section>
 
-  <!-- ================= 真实 App 截图：全宽 ================= -->
-  <section class="shot-sec" id="features" aria-labelledby="shot-title">
-    <div class="wrap section-head" style="margin-bottom:36px">
-      <h2 id="shot-title">看清、改动、诊断，一个窗口完成</h2>
-      <p>上面的模型照着这一屏画。连上运行中的 App，层级、3D 画布与检查器同屏，指向任一标注看它对应的部件。</p>
-    </div>
-    <div class="anno-stage">
-      <figure class="anno-object">
-        <img class="shot-light" src="assets/screens/lumen-3d-light.webp" width="2560" height="1600" alt="Lumen 浅色界面：左侧层级树选中 UILabel“京都”，中间 3D 画布把“京都”行程页一层层展开，右侧几何读数卡显示 76 × 47 与四边距离，底部状态栏显示加载完成 0.60 s、190 个节点">
-        <img class="shot-dark" src="assets/screens/lumen-3d-dark.webp" width="2560" height="1600" alt="Lumen 深色界面：3D 分层展开“京都”行程页，选中 UILabel“京都”，几何读数卡 76 × 47" loading="lazy">
-      </figure>
-
-      <!-- 引线：坐标系 1360 × 720；截图占 x 200–1160、y 20–620。锚点 = 截图内部件的真实位置 -->
-      <svg class="anno-leaders" viewBox="0 0 1360 720" preserveAspectRatio="none" aria-hidden="true">
-        <g data-k="1" style="color:var(--accent)">
-          <polyline class="l-sel" points="281.6,536 192,536" pathLength="1"/>
-          <circle class="dot-sel" cx="281.6" cy="536" r="3"/><circle class="ring" cx="281.6" cy="536" r="9"/>
-        </g>
-        <g data-k="2" style="color:var(--accent)">
-          <polyline class="l-sel" points="545.6,189.4 192,189.4" pathLength="1"/>
-          <circle class="dot-sel" cx="545.6" cy="189.4" r="3"/><circle class="ring" cx="545.6" cy="189.4" r="9"/>
-        </g>
-        <g data-k="3" style="color:var(--measure)">
-          <polyline class="l-mea" points="1097.6,174.8 1168,174.8" pathLength="1"/>
-          <circle class="dot-mea" cx="1097.6" cy="174.8" r="3"/><circle class="ring" cx="1097.6" cy="174.8" r="9"/>
-        </g>
-        <g data-k="4" style="color:var(--accent)">
-          <polyline class="l-sel" points="1092.8,347 1168,347" pathLength="1"/>
-          <circle class="dot-sel" cx="1092.8" cy="347" r="3"/><circle class="ring" cx="1092.8" cy="347" r="9"/>
-        </g>
-        <g data-k="5" style="color:var(--accent)">
-          <polyline class="l-sel" points="687.2,591.2 687.2,646" pathLength="1"/>
-          <circle class="dot-sel" cx="687.2" cy="591.2" r="3"/><circle class="ring" cx="687.2" cy="591.2" r="9"/>
-        </g>
-        <g data-k="6" style="color:var(--measure)">
-          <polyline class="l-mea" points="912.8,611.6 912.8,646" pathLength="1"/>
-          <circle class="dot-mea" cx="912.8" cy="611.6" r="3"/><circle class="ring" cx="912.8" cy="611.6" r="9"/>
-        </g>
-      </svg>
-
-      <!-- 规格块：位置 = 引线末端（百分比，相对舞台） -->
-      <div class="anno-spec" data-k="2" tabindex="0" style="left:0.6%;top:25.4%;--k:0"><b><i>1</i>3D 画布</b>图层逐层展开<span class="v">层间距可调</span><span class="v on-light">缩放 69%</span><span class="v on-dark">缩放 74%</span></div>
-      <div class="anno-spec" data-k="1" tabindex="0" style="left:0.6%;top:74.4%;--k:1"><b><i>2</i>层级树</b><span class="v">190 个节点</span><span class="v s">UILabel “京都”</span></div>
-      <div class="anno-spec" data-k="3" tabindex="0" style="left:86.2%;top:23.6%;--k:2"><b><i>3</i>几何读数卡</b><span class="v s">76 × 47</span><span class="v">父 UIStackView 76 × 66</span><span class="v m">上 0　左 0</span><span class="v m">右 0　下 19</span></div>
-      <div class="anno-spec" data-k="4" tabindex="0" style="left:86.2%;top:48.2%;--k:3"><b><i>4</i>属性检查器</b>UILabel 12 项，可直接改<span class="v">text 京都</span><span class="v">font .SFNS-Heavy 40.0</span></div>
-      <div class="anno-spec" data-k="5" tabindex="0" style="left:50.53%;top:89.7%;width:16%;--k:4"><b><i>5</i>路径栏</b><span class="v">… › UIStackView › UILabel</span></div>
-      <div class="anno-spec" data-k="6" tabindex="0" style="left:67.12%;top:89.7%;width:16%;--k:5"><b><i>6</i>状态栏</b><span class="v m on-light">加载完成 0.60 s</span><span class="v m on-dark">加载完成 0.59 s</span><span class="v">190 个节点</span></div>
-
-      <!-- 窄屏：编号标记，位置与引线锚点相同（相对截图） -->
-      <span class="anno-marker" style="left:36%;top:28.2%" aria-hidden="true">1</span>
-      <span class="anno-marker" style="left:8.5%;top:86%" aria-hidden="true">2</span>
-      <span class="anno-marker m" style="left:93.5%;top:25.8%" aria-hidden="true">3</span>
-      <span class="anno-marker" style="left:93%;top:54.5%" aria-hidden="true">4</span>
-      <span class="anno-marker" style="left:50.75%;top:95.2%" aria-hidden="true">5</span>
-      <span class="anno-marker m" style="left:74.25%;top:96.5%" aria-hidden="true">6</span>
-    </div>
-
-    <!-- 窄屏图例：替代引线 -->
-    <ol class="anno-legend" aria-label="截图标注">
-      <li><span class="n">1</span><div><b>3D 画布</b><span>图层逐层展开，层间距可调</span></div></li>
-      <li><span class="n">2</span><div><b>层级树</b><span>190 个节点，选中 UILabel “京都”</span></div></li>
-      <li><span class="n m">3</span><div><b>几何读数卡</b><span>76 × 47，下边距 19</span></div></li>
-      <li><span class="n">4</span><div><b>属性检查器</b><span>UILabel 12 项，可直接改</span></div></li>
-      <li><span class="n">5</span><div><b>路径栏</b><span>… › UIStackView › UILabel</span></div></li>
-      <li><span class="n m">6</span><div><b>状态栏</b><span><span class="on-light">加载完成 0.60 s</span><span class="on-dark">加载完成 0.59 s</span>，190 个节点</span></div></li>
-    </ol>
-    <div class="wrap anno-foot">
-      <ul class="platforms" aria-label="支持的平台">
-          <li><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>iOS / iPadOS</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-tv"/></svg>tvOS</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-vision"/></svg>visionOS</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-mac"/></svg>macOS AppKit</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-swift"/></svg>SwiftUI</li>
-        </ul>
-    </div>
-  </section>
-
-  <!-- ================= 操作与结果：三段小演示 ================= -->
-  <section class="section demos" aria-label="三个常用操作">
-    <div class="wrap">
-      <!-- 演示 1：改属性 -->
-      <div class="demo">
-        <div class="demo-text">
-          <h3>选中任意视图，属性立刻可改</h3>
-          <p>检查器按类分组列出属性，改完 App 里马上生效，不用重新编译。右边就是那层“京都”，试着改一下。</p>
-          <ul class="ticks">
-            <li><span><strong>拖动微调</strong>数值、取色、改文本，修改可撤销</span></li>
-            <li><span><strong>看清来历</strong>继承链、所属 ViewController、实例变量名</span></li>
-            <li><span><strong>调用方法</strong>在控制台调用节点、layer 或 VC 上的方法</span></li>
-          </ul>
-        </div>
-        <div class="panel">
-          <div class="panel-bar"><span class="mono">UILabel #36</span><button type="button" class="btn btn-ghost" id="edit-reset">撤销修改</button></div>
-          <div class="edit-demo">
-            <div class="edit-view">
-              <div class="ev-head">
-                <div class="ev-stack">
-                  <div class="ev-label" id="ev-label">京都</div>
-                  <div class="ev-sub">日本 · 5 晚</div>
-                </div>
-              </div>
-            </div>
-            <div class="edit-props">
-              <label class="prop"><span>text</span><input type="text" id="p-text" value="京都" maxlength="8"></label>
-              <div class="prop"><span>font</span>
-                <div class="rv"><input type="range" id="p-size" min="24" max="48" step="1" value="40" aria-label="字号"><output class="mono" id="p-size-out" for="p-size">40.0</output></div>
-              </div>
-              <div class="prop"><span>alpha</span>
-                <div class="rv"><input type="range" id="p-alpha" min="0.2" max="1" step="0.05" value="1" aria-label="alpha"><output class="mono" id="p-alpha-out" for="p-alpha">1</output></div>
-              </div>
-              <div class="prop"><span>textColor</span>
-                <div class="swatches" role="group" aria-label="textColor">
-                  <button type="button" data-color="#FFFFFF" aria-pressed="true" aria-label="#FFFFFF"><i style="background:#fff"></i></button>
-                  <button type="button" data-color="#FFE3B8" aria-pressed="false" aria-label="#FFE3B8"><i style="background:#ffe3b8"></i></button>
-                  <button type="button" data-color="#1C1C1E" aria-pressed="false" aria-label="#1C1C1E"><i style="background:#1c1c1e"></i></button>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="cmd-line mono" id="cmd-line">$ lumen set 36 UIView.alpha <b id="cmd-alpha">1</b></div>
-        </div>
-      </div>
-
-      <!-- 演示 2：审计 -->
-      <div class="demo">
-        <div class="demo-text">
-          <h3>一键审计，问题直接标在画布上</h3>
-          <p>文字截断、对比度不足、触控区域过小、遮挡、无障碍缺失，逐条列出并定位到视图。点右侧一条，画布上对应的框会亮起。</p>
-          <ul class="ticks">
-            <li><span><strong>点击诊断</strong>某一点命中了谁、其他视图为何被跳过</span></li>
-            <li><span><strong>约束诊断</strong>Auto Layout 歧义与优先级一目了然</span></li>
-            <li><span><strong>可进 CI</strong>导出报告，按阈值判定构建失败</span></li>
-          </ul>
-        </div>
-        <div class="panel">
-          <div class="panel-bar"><span>审计</span><button type="button" class="btn btn-secondary" id="audit-run">重新审计</button></div>
-          <div class="audit-demo">
-            <div class="audit-view" id="audit-view">
-              <div class="scan" aria-hidden="true"></div>
-              <div class="av-card">
-                <div style="font-weight:700;font-size:16px">12月5日 - 12月10日</div>
-                <div style="display:flex;gap:6px;margin-top:8px">
-                  <span style="background:#a65f08;font-size:12px;font-weight:600;padding:2px 8px;border-radius:4px">美食</span>
-                  <span style="background:#5865e0;font-size:12px;font-weight:600;padding:2px 8px;border-radius:4px">人文</span>
-                  <span id="av-tag" style="background:#8fd49b;color:#d9f2de;font-size:12px;font-weight:600;padding:2px 8px;border-radius:4px">徒步</span>
-                </div>
-                <svg id="av-star" viewBox="0 0 24 24" width="16" height="16" style="position:absolute;right:16px;top:16px" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6-4.5-4.2 6.1-.8z" fill="#f1a630"/></svg>
-              </div>
-              <div class="av-card">
-                <div style="font-weight:700">行程安排</div>
-                <div style="margin-top:8px;font-size:12px;color:#a9a9ae">第 1 天</div>
-                <span class="av-trunc" id="av-trunc">抵达 · 入住町家</span>
-                <div style="font-size:13px;color:#b9b9be">下午逛锦市场，晚上祇园散步</div>
-              </div>
-              <div class="av-mark" data-mark="trunc" style="--mk:#d13438"><i>截断</i></div>
-              <div class="av-mark side-b" data-mark="contrast" style="--mk:#a65f08"><i>对比度</i></div>
-              <div class="av-mark side-l" data-mark="touch" style="--mk:#6d50dc"><i>触控区域</i></div>
-            </div>
-            <ul class="audit-list" id="audit-list">
-              <li><button type="button" data-target="trunc" style="--mk:#d13438" aria-pressed="false"><span>文本被截断<small>UILabel “抵达 · 入住町…”</small></span></button></li>
-              <li><button type="button" data-target="contrast" style="--mk:#a65f08" aria-pressed="false"><span>文字对比度不足<small>标签“徒步”</small></span></button></li>
-              <li><button type="button" data-target="touch" style="--mk:#6d50dc" aria-pressed="false"><span>触控区域过小<small>评分星标</small></span></button></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <!-- 演示 3：AI -->
-      <div class="demo">
-        <div class="demo-text">
-          <h3>让 AI 助手亲眼看到你的界面</h3>
-          <p>内置 MCP 服务，Claude Code、Codex、Cursor 能读层级、截图、审计、改属性，再回到源码修复。</p>
-          <ul class="ticks">
-            <li><span><strong>一行命令接入</strong>Claude Code、Codex、ChatGPT、Cursor</span></li>
-            <li><span><strong>选择器查询</strong><code>UIButton[text*="登录"]:visible</code></span></li>
-            <li><span><strong>命令行同样可用</strong>脚本与 CI 直接调用 <code>lumen</code></span></li>
-          </ul>
-        </div>
-        <div class="panel" role="img" aria-label="AI 助手调用 Lumen 工具排查按钮无响应的示意">
-          <div class="panel-bar"><span class="mono">claude — MyApp</span><button type="button" class="btn btn-secondary" id="term-play">重放</button></div>
-          <div class="term-body mono" id="term-body">
-            <p class="t-user">「忘记密码」按钮点了没反应，查一下原因</p>
-            <p class="t-tool"><b>lumen_find_text</b> "忘记密码" → #212 UIButton</p>
-            <p class="t-tool"><b>lumen_hit_test</b> (196, 540) → #198 UIView</p>
-            <p class="t-tool"><b>lumen_get_node</b> #198 alpha 0.01, 覆盖按钮</p>
-            <p class="t-tool"><b>lumen_locate_source</b> → LoginView.swift:88</p>
-            <p class="t-ans">按钮被一个几乎透明的 <code>UIView</code> 盖住了。它在 <code>LoginView.swift:88</code> 创建，设置 <code>isUserInteractionEnabled = false</code> 即可。</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= 上手与接入（文档式） ================= -->
-  <section class="section" id="start" aria-labelledby="start-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="start-title">三步连上你的 App</h2>
-        <p>采集端 <code>LumenServer</code> 只进 Debug 构建，发布包里没有它。</p>
-      </div>
-      <ol class="steps">
-        <li>
-          <span class="n" aria-hidden="true">1</span>
-          <h3>下载安装</h3>
-          <p>按芯片选择安装包，拖进「应用程序」。不确定芯片时看「关于本机」。</p>
-          <div class="actions">
-            <a class="btn btn-primary" href="https://github.com/wangwanjie/Lumen/releases/latest/download/Lumen_arm64.dmg"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Apple 芯片</a>
-            <a class="btn btn-secondary" href="https://github.com/wangwanjie/Lumen/releases/latest/download/Lumen_x86_64.dmg">Intel</a>
-          </div>
-        </li>
-        <li>
-          <span class="n" aria-hidden="true">2</span>
-          <h3>接入 App</h3>
-          <p>四种方式任选：SPM、CocoaPods、一键脚本，或不改工程直接注入启动。Swift、Objective-C、SwiftUI、AppKit 都支持。</p>
-        </li>
-        <li>
-          <span class="n" aria-hidden="true">3</span>
-          <h3>打开 Lumen</h3>
-          <p>启动被调试的 App，Lumen 自动发现并连接。模拟器、Mac App、USB 真机都无需配置。</p>
-        </li>
-      </ol>
-
-      <div class="doc">
-        <aside class="doc-aside">
-          <h3>接入方式</h3>
-          <p>不想改依赖时，推荐一键脚本：只改本机 Debug 配置，可原样撤销。</p>
-          <ul class="connect-list">
-            <li><svg class="ico" aria-hidden="true"><use href="#i-mac"/></svg><span><strong>模拟器与本机</strong>启动后自动发现</span></li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-usb"/></svg><span><strong>USB 真机</strong>插线并信任此电脑即可</span></li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-wifi"/></svg><span><strong>局域网</strong>需显式开启，见“局域网连接设置”</span></li>
-          </ul>
-        </aside>
-        <div class="tabs">
-          <div class="tablist" role="tablist" aria-label="接入方式">
-            <button type="button" role="tab" id="tab-spm" aria-controls="panel-spm" aria-selected="true">Swift Package</button>
-            <button type="button" role="tab" id="tab-pods" aria-controls="panel-pods" aria-selected="false" tabindex="-1">CocoaPods</button>
-            <button type="button" role="tab" id="tab-setup" aria-controls="panel-setup" aria-selected="false" tabindex="-1">一键脚本</button>
-            <button type="button" role="tab" id="tab-launch" aria-controls="panel-launch" aria-selected="false" tabindex="-1">注入启动</button>
-          </div>
-          <div class="tab-panel" role="tabpanel" id="panel-spm" aria-labelledby="tab-spm">
-            <p>Xcode 中 File → Add Package Dependencies，输入 <code>https://github.com/wangwanjie/Lumen.git</code>，把 <code>LumenServer</code> 加到 App target；或写进 <code>Package.swift</code>：</p>
-            <div class="code"><div class="code-bar"><span>Package.swift</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>.package(url: "https://github.com/wangwanjie/Lumen.git", from: "0.3.8"),
-<span class="c">// target 依赖</span>
-.product(name: "LumenServer", package: "Lumen"),</code></pre></div>
-            <p>启动时调用：</p>
-            <div class="code-pair">
-              <div class="code"><div class="code-bar"><span>Swift</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>#if DEBUG
-import LumenServer
-#endif
-
-#if DEBUG
-LumenServer.start()
-#endif</code></pre></div>
-              <div class="code"><div class="code-bar"><span>Objective-C</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>#if DEBUG
-@import LumenServer;
-#endif
-
-#if DEBUG
-[LumenServer start];
-#endif</code></pre></div>
-            </div>
-            <p class="note">SPM 会在 Release 中也链接 LumenServer，<code>#if DEBUG</code> 保证它不启动。希望 Release 包完全不含采集端时，用 CocoaPods 或一键脚本。</p>
-          </div>
-          <div class="tab-panel" role="tabpanel" id="panel-pods" aria-labelledby="tab-pods" hidden>
-            <p>只在 Debug 配置中集成，启动代码与 SPM 相同：</p>
-            <div class="code"><div class="code-bar"><span>Podfile</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>pod 'LumenServer', :podspec => 'https://raw.githubusercontent.com/wangwanjie/Lumen/v0.3.8/LumenServer.podspec', :configurations => ['Debug']</code></pre></div>
-            <div class="code"><div class="code-bar"><span>Swift</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>#if DEBUG
-import LumenServer
-LumenServer.start()   <span class="c">// Objective-C：@import LumenServer; [LumenServer start];</span>
-#endif</code></pre></div>
-          </div>
-          <div class="tab-panel" role="tabpanel" id="panel-setup" aria-labelledby="tab-setup" hidden>
-            <p>在含 <code>.xcworkspace</code> / <code>.xcodeproj</code> 的工程目录运行，无需改 Podfile、Package 或写代码：</p>
-            <div class="code"><div class="code-bar"><span>Terminal</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>python3 /Applications/Lumen.app/Contents/Resources/lumen_setup.py</code></pre></div>
-            <details class="more">
-              <summary>脚本会做什么，以及常用参数</summary>
-              <div>
-                <p>只改 App target 的 Debug 配置：加一个 Run Script，构建时按平台把采集端拷进 App 的 Frameworks 并重签；在 <code>didFinishLaunching</code> / SwiftUI App 的 <code>init</code> 最前面插入加载代码。Release 构建不拷贝。所有改动带标记、可重复运行，请勿提交。</p>
-                <div class="code"><div class="code-bar"><span>Terminal</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>SETUP=/Applications/Lumen.app/Contents/Resources/lumen_setup.py
-python3 $SETUP --remove      <span class="c"># 原样撤销（切换分支前执行）</span>
-python3 $SETUP --dry-run     <span class="c"># 只打印将要做的改动</span>
-python3 $SETUP --target MyApp --configs Debug
-
-<span class="c"># CocoaPods：在 Podfile 加可提交的钩子，本机开启开关后 pod install 自动接入</span>
-python3 $SETUP --install-pod-hook
-export IntegrateLumen=true</code></pre></div>
-              </div>
-            </details>
-          </div>
-          <div class="tab-panel" role="tabpanel" id="panel-launch" aria-labelledby="tab-launch" hidden>
-            <p>不修改工程，把采集端直接注入启动。在 Lumen 中点工具栏的“启动调试”（⌘N），或把 <code>.app</code> / <code>.ipa</code> 拖进窗口：Mac 应用、模拟器中的 App、iOS 安装包（Apple 芯片的 Mac 上直接运行）、USB 真机都可以一键启动并自动连接。</p>
-            <div class="launch-guide">
-              <figure>
-                <img src="assets/screens/v032-launch-mac.webp" width="1400" height="1086" alt="启动调试窗口的 Mac 应用标签：左侧为最近启动，右侧以图标网格列出本机 App，上方有搜索框与列表 / 图标切换" loading="lazy">
-                <figcaption>“Mac 应用”标签的图标显示，左侧是最近启动</figcaption>
-              </figure>
-              <ol>
-                <li><strong>打开启动调试</strong>工具栏点“启动调试”或按 ⌘N，选“Mac 应用”“模拟器”“iOS 安装包”或“真机”。</li>
-                <li><strong>选中 App</strong>在图标或列表里点一下，也可以搜索名称、bundle id，或把 <code>.app</code> / <code>.ipa</code> 拖进窗口。</li>
-                <li><strong>看启动前检查</strong>需要重签时会列出影响；Electron / Chromium 副本使用独立数据目录，被 Gatekeeper 拦下的 App 改用去掉隔离标记的副本。</li>
-                <li><strong>点“启动”</strong>注入完成后自动连接。启动即退出的 App 可在“启动参数”里确认已勾选“隐藏注入库”。</li>
-              </ol>
-            </div>
-            <p>命令行同样可用：</p>
-            <div class="code"><div class="code-bar"><span>Terminal</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>LUMEN=/Applications/Lumen.app/Contents/Helpers/lumen
-$LUMEN launch --mac /Applications/SomeApp.app --resign     <span class="c"># Mac 程序（签名挡住注入时重签副本）</span>
-$LUMEN launch --simulator booted com.example.MyApp         <span class="c"># 模拟器中的 App</span>
-$LUMEN launch --ios MyApp.ipa                              <span class="c"># iOS 安装包在本机运行</span>
-$LUMEN launch --ios MyApp.ipa --device "我的 iPhone"         <span class="c"># 重签后安装到真机</span>
-$LUMEN simulators &lt;UDID&gt; --system                        <span class="c"># 列出模拟器中的用户 App 与系统 App</span>
-$LUMEN launch --simulator booted com.apple.Preferences     <span class="c"># 注入启动模拟器里的“设置”</span></code></pre></div>
-            <p class="note">真机签名使用 Xcode 中登录的 Apple ID（免费账号即可），Lumen 不接触你的密码。受 SIP 保护的系统程序与 FairPlay 加密的 App Store 应用无法注入。</p>
-          </div>
-          <details class="more">
-            <summary>局域网连接设置</summary>
-            <div>
-              <ol>
-                <li>Info.plist 设置 <code>LumenAllowsNetworkConnections = YES</code>，或调用 <code>LumenServer.start(allowsNetworkConnections: true)</code>；</li>
-                <li>在 Info.plist 中声明本地网络权限（见下）；首次运行时在设备上允许；</li>
-                <li>Lumen 设置中勾选“发现局域网设备”，命令行加 <code>--network</code>。</li>
-              </ol>
-              <div class="code"><div class="code-bar"><span>Info.plist</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>&lt;key&gt;NSLocalNetworkUsageDescription&lt;/key&gt;
-&lt;string&gt;用于 Lumen 界面调试（仅 Debug 构建）&lt;/string&gt;
-&lt;key&gt;NSBonjourServices&lt;/key&gt;
-&lt;array&gt;
-  &lt;string&gt;_lumen._tcp&lt;/string&gt;
-&lt;/array&gt;</code></pre></div>
-            </div>
-          </details>
-        </div>
-      </div>
-
-      <!-- 接入 AI 助手 -->
-      <div class="ai-block" id="ai">
-        <div class="section-head">
-          <h2>一行命令，让 AI 看见界面</h2>
-          <p><code>lumen mcp</code> 以 MCP 服务运行，读层级、截图、审计、改属性、定位源码都能交给 AI。</p>
-        </div>
-        <div class="ai-grid">
-          <div class="tabs">
-            <div class="tablist" role="tablist" aria-label="接入目标">
-              <button type="button" role="tab" id="tab-claude" aria-controls="panel-claude" aria-selected="true">Claude Code</button>
-              <button type="button" role="tab" id="tab-codex" aria-controls="panel-codex" aria-selected="false" tabindex="-1">Codex / ChatGPT</button>
-              <button type="button" role="tab" id="tab-cursor" aria-controls="panel-cursor" aria-selected="false" tabindex="-1">Cursor 等</button>
-            </div>
-            <div class="tab-panel" role="tabpanel" id="panel-claude" aria-labelledby="tab-claude">
-              <div class="code"><div class="code-bar"><span>Terminal</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>claude mcp add lumen -- /Applications/Lumen.app/Contents/Helpers/lumen mcp</code></pre></div>
-              <p>输入 <code>/mcp</code> 确认已连接；内置排查流程 <code>/mcp__lumen__lumen_ui_debug_workflow</code> 可直接使用。</p>
-            </div>
-            <div class="tab-panel" role="tabpanel" id="panel-codex" aria-labelledby="tab-codex" hidden>
-              <div class="code"><div class="code-bar"><span>Terminal</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>codex mcp add lumen -- /Applications/Lumen.app/Contents/Helpers/lumen mcp</code></pre></div>
-              <p>Codex CLI、IDE 插件与 ChatGPT 桌面 App 共用 <code>~/.codex/config.toml</code>，添加一次即可。</p>
-              <details class="more">
-                <summary>手动编辑配置 / ChatGPT 桌面 App</summary>
-                <div>
-                  <div class="code"><div class="code-bar"><span>~/.codex/config.toml</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>[mcp_servers.lumen]
-command = "/Applications/Lumen.app/Contents/Helpers/lumen"
-args = ["mcp"]</code></pre></div>
-                  <p>ChatGPT 桌面 App 也可在设置的「MCP 服务器」中添加：名称 <code>lumen</code>，类型 STDIO，命令填上面的路径，参数 <code>mcp</code>。网页版 ChatGPT 只能连接公网的远程 MCP 服务，无法使用本机 Lumen。</p>
-                </div>
-              </details>
-            </div>
-            <div class="tab-panel" role="tabpanel" id="panel-cursor" aria-labelledby="tab-cursor" hidden>
-              <div class="code"><div class="code-bar"><span>mcpServers</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>{
-  "mcpServers": {
-    "lumen": {
-      "command": "/Applications/Lumen.app/Contents/Helpers/lumen",
-      "args": ["mcp"]
-    }
-  }
-}</code></pre></div>
-            </div>
-          </div>
-          <div>
-            <h3>命令行同样好用</h3>
-            <p class="sub"><code>lumen</code> 随 App 安装，<code>--json</code> 输出稳定结构，适合脚本和 CI。</p>
-            <div class="code"><div class="code-bar"><span>Terminal</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>sudo ln -sf /Applications/Lumen.app/Contents/Helpers/lumen /usr/local/bin/lumen
-lumen apps                                    <span class="c"># 已集成的 App</span>
-lumen hierarchy --depth 4                     <span class="c"># 层级树</span>
-lumen query 'UIButton[text*="登录"]:visible' <span class="c"># 选择器查询</span>
-lumen screenshot 12 -o node.png               <span class="c"># 节点截图</span>
-lumen audit --fail-on error                   <span class="c"># 审计，出错退出码 1</span>
-lumen compare 12 design.png                   <span class="c"># 对照设计稿算还原度</span>
-lumen set 12 UIView.alpha 0.5                 <span class="c"># 运行时改属性</span></code></pre></div>
-            <p class="sub">完整命令见 <a href="https://github.com/wangwanjie/Lumen#命令行速查" target="_blank" rel="noopener">README</a>，或运行 <code>lumen help</code>。</p>
-          </div>
-        </div>
-
-        <div class="prompts-head">
-          <h3>直接复制这些提示词</h3>
-          <p>Claude Code、Codex、ChatGPT、Cursor 通用</p>
-        </div>
-        <div class="prompt-list">
-          <article class="prompt">
-            <div class="prompt-top"><h4>按钮点了没反应</h4><span class="prompt-kind">排查</span><button type="button" class="copy-btn" data-copy-from="p1"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div>
-            <blockquote id="p1">登录页的「忘记密码」按钮点了没反应。用 Lumen 查一下它是被别的视图挡住了，还是触控区域太小，告诉我原因和该改哪个文件。</blockquote>
-            <div class="tools mono">find_text  hit_test  locate_source</div>
-          </article>
-          <article class="prompt">
-            <div class="prompt-top"><h4>大字号下文字被截断</h4><span class="prompt-kind">排查</span><button type="button" class="copy-btn" data-copy-from="p2"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div>
-            <blockquote id="p2">订单详情页的价格标签在 iPhone SE 上被截断了。用 Lumen 把字号调到最大，看看还有哪些文字被截断，分析约束问题并给出修改方案。</blockquote>
-            <div class="tools mono">set_appearance  audit  get_constraints</div>
-          </article>
-          <article class="prompt">
-            <div class="prompt-top"><h4>照设计稿写页面并核对</h4><span class="prompt-kind">写页面</span><button type="button" class="copy-btn" data-copy-from="p3"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div>
-            <blockquote id="p3">按 design/profile.png 用 SwiftUI 写个人资料页。写完在模拟器里运行，用 Lumen 读取层级和截图，与设计稿对照，列出间距、字号、颜色的偏差并修正，直到和设计稿一致。</blockquote>
-            <div class="tools mono">get_hierarchy  get_node  screenshot</div>
-          </article>
-          <article class="prompt">
-            <div class="prompt-top"><h4>先在运行中试，再写进代码</h4><span class="prompt-kind">写页面</span><button type="button" class="copy-btn" data-copy-from="p4"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div>
-            <blockquote id="p4">首页的卡片看起来太挤了。用 Lumen 直接在运行中的 App 里试三组圆角、内边距和阴影的组合，每组截图给我挑，我选定后再改源码。</blockquote>
-            <div class="tools mono">query  set_attribute  screenshot</div>
-          </article>
-          <article class="prompt">
-            <div class="prompt-top"><h4>深色模式下文字看不清</h4><span class="prompt-kind">改 bug</span><button type="button" class="copy-btn" data-copy-from="p5"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div>
-            <blockquote id="p5">深色模式下设置页的分组标题看不清。用 Lumen 切到深色模式复现，找出写死颜色的地方并修复，修完重新运行再验证一遍。</blockquote>
-            <div class="tools mono">set_appearance  accessibility  locate_source</div>
-          </article>
-          <article class="prompt">
-            <div class="prompt-top"><h4>修复后做回归对比</h4><span class="prompt-kind">改 bug</span><button type="button" class="copy-btn" data-copy-from="p6"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div>
-            <blockquote id="p6">改这个 bug 之前，先用 Lumen 把当前页面存成快照 before。改完重新运行，和 before 对比，确认只有预期的视图发生了变化，再跑一遍审计确保没有新问题。</blockquote>
-            <div class="tools mono">snapshot_save  snapshot_diff  audit</div>
-          </article>
-        </div>
-      </div>
-    </div>
-  </section>
+  </details>
 
   <!-- ================= 能力清单：紧凑两栏 ================= -->
   <section class="section" id="lite" aria-labelledby="lite-title">
@@ -3869,6 +3956,39 @@ LumenLite.startAutoExportOnScreenshot(directory: LumenLite.defaultDirectory, tar
 </dialog>
 
 <script>
+    // 手机首屏：复制官网地址；剪贴板不可用时（部分 App 内置浏览器）直接把网址显示在按钮上
+    (function () {
+      var button = document.getElementById("copy-site");
+      var url = "https://lumen.vanjay.cn";
+      function showURL() {
+        button.textContent = "lumen.vanjay.cn";
+      }
+      button.addEventListener("click", function () {
+        if (!navigator.clipboard) {
+          showURL();
+          return;
+        }
+        navigator.clipboard.writeText(url).then(function () {
+          button.textContent = "已复制，在 Mac 上打开";
+        }, showURL);
+      });
+    })();
+
+    // 链接指向“更早的更新”里的版本时，先展开再定位（旧链接 #v036、#v030 等继续可用）
+    (function () {
+      function openHistory() {
+        var id = decodeURIComponent(location.hash.slice(1));
+        var history = document.getElementById("history");
+        var target = id ? document.getElementById(id) : null;
+        if (target && history && history.contains(target) && !history.open) {
+          history.open = true;
+          target.scrollIntoView();
+        }
+      }
+      window.addEventListener("hashchange", openHistory);
+      openHistory();
+    })();
+
 (function () {
   "use strict";
   var root = document.documentElement;
