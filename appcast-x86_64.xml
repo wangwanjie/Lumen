@@ -6,6 +6,23 @@
         <description>Lumen release feed.</description>
         <language>en</language>
         <item>
+            <title>0.3.9</title>
+            <pubDate>Mon, 28 Dec 2026 18:13:01 +0800</pubDate>
+            <link>https://github.com/wangwanjie/Lumen/releases/tag/v0.3.9</link>
+            <sparkle:version>14</sparkle:version>
+            <sparkle:shortVersionString>0.3.9</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://github.com/wangwanjie/Lumen/releases/download/v0.3.9/Lumen_v0.3.9_x86_64.dmg" length="23370933" type="application/octet-stream" sparkle:edSignature="7LDuOq53ePw5ZvyvGofYjPu0rhJQL98B9+I7dsv9e0oSIn1Y5+aSLrOdlaUU8ZXgrgs7/ANslcv5y0jvYZELCw==" />
+            <description>&lt;h2&gt;Lumen 0.3.9&lt;/h2&gt;
+&lt;h3&gt;一键接入&lt;/h3&gt;
+&lt;ul&gt;&lt;li&gt;支持 visionOS：`lumen_setup.py` 可把采集端接入 visionOS 模拟器与真机工程的 Debug 配置&lt;/li&gt;&lt;li&gt;开启 App 沙盒的 Mac / Mac Catalyst App 缺少 `com.apple.security.network.server` 权限时，自动在 Debug 配置中加上 `ENABLE_INCOMING_NETWORK_CONNECTIONS` 并在终端提示；不修改 `.entitlements` 文件，`--remove` 可撤销&lt;/li&gt;&lt;li&gt;遇到不支持的平台或缺少权限时，在 Xcode 中显示警告；watchOS target 自动跳过&lt;/li&gt;&lt;li&gt;修复 Mac Catalyst 工程接入后采集端没有拷进 App、Lumen 看不到设备的问题&lt;/li&gt;&lt;/ul&gt;
+&lt;p&gt;已经接入过的工程，更新 Lumen 后重新运行一次 `lumen_setup.py` 即可用上以上改进。&lt;/p&gt;
+&lt;h3&gt;画面还原&lt;/h3&gt;
+&lt;ul&gt;&lt;li&gt;修复白色 SF Symbol 的单层图显示为黑色的问题，LumenLite 同步修复&lt;/li&gt;&lt;/ul&gt;
+&lt;h3&gt;稳定性&lt;/h3&gt;
+&lt;ul&gt;&lt;li&gt;修复 App 把 `UIColor` 误当作 `CGColor` 赋给图层颜色属性时，截取窗口画面导致 App 崩溃的问题；非法颜色按未设置处理，LumenLite 同步修复&lt;/li&gt;&lt;/ul&gt;</description>
+        </item>
+        <item>
             <title>0.3.8</title>
             <pubDate>Wed, 09 Dec 2026 12:49:04 +0800</pubDate>
             <link>https://github.com/wangwanjie/Lumen/releases/tag/v0.3.8</link>
