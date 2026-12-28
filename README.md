@@ -58,7 +58,7 @@ Lumen 用来查看运行中 App 的视图层级，并把同一套能力开放给
 | 断线保留现场 | 调试菜单“断开连接”（⌘.）可主动断开；目标 App 退出、崩溃或网络断开时，最后一份层级、已读取的详情与纹理继续以只读方式显示，可另存为 `.lumen` 快照；同一 App 重新出现时自动切回实时 |
 | 应用日志 | 开启“采集日志”后（默认关闭，在设置或面板工具栏开启），底部“应用日志”面板显示标准输出 / 错误与 os_log，启动调试的 App 与集成了 LumenServer 的 App 都能看；虚拟化列表应对大量日志，支持文本筛选、来源与级别过滤、白名单与黑名单规则 |
 | 界面语言与外观 | 界面支持简体中文、English、繁體中文，切换后立即生效；外观可跟随系统、浅色或深色 |
-| 一键接入 | `python3 /Applications/Lumen.app/Contents/Resources/lumen_setup.py` 把采集端接入 Xcode 工程的 Debug 配置（iOS 模拟器 / 真机、tvOS、macOS），无需改 Podfile / Package，`--remove` 原样撤销 |
+| 一键接入 | `python3 /Applications/Lumen.app/Contents/Resources/lumen_setup.py` 把采集端接入 Xcode 工程的 Debug 配置（iOS 模拟器 / 真机、tvOS、visionOS、macOS、Mac Catalyst），无需改 Podfile / Package，`--remove` 原样撤销 |
 | 零改动注入 | “启动调试”窗口（⌘N）与 `lumen launch`：不改工程，注入启动 Mac App（含 Mac Catalyst）、模拟器中的 App、iOS 安装包（Apple 芯片的 Mac 上直接运行，可按 iPhone / iPad 机型尺寸运行）与 USB 真机上的 App；拖入 `.ipa` 时询问在本机还是真机运行；签名会挡住注入时自动重签副本；兼容 Electron / Chromium 内核的 App（含 Mac App Store 版）、iPad 版 Mac App、被 Gatekeeper 拦下的 App 与启动时检测注入的 App；模拟器中的系统 App（设置、Safari 等）也能注入调试；启动窗口支持列表 / 图标两种显示与搜索；真机借 Xcode 中登录的 Apple ID（免费账号即可）自动签名，到期前提醒续签；最近启动可一键重启 |
 | 平台 | 被调试端：iOS 15+、Mac Catalyst 15+、tvOS 15+、visionOS（UIKit）与 macOS 12+（AppKit）；客户端：macOS 14 及以上 |
 
@@ -88,8 +88,9 @@ python3 /Applications/Lumen.app/Contents/Resources/lumen_setup.py
 
 脚本只改 App target 的 Debug 配置，不需要改 Podfile、Package 或写任何代码：
 
-- Build Phases 末尾加 Run Script「[Lumen] Embed LumenInject」，构建时按平台（iOS 模拟器 / 真机、tvOS、macOS）把 Lumen.app 内预编译的采集端拷进 App 的 Frameworks，并用 App 的签名身份重签（真机可直接运行）；Release 等其他配置不拷贝，发布包里没有 Lumen；
+- Build Phases 末尾加 Run Script「[Lumen] Embed LumenInject」，构建时按平台（iOS 模拟器 / 真机、tvOS、visionOS、macOS、Mac Catalyst）把 Lumen.app 内预编译的采集端拷进 App 的 Frameworks，并用 App 的签名身份重签（真机可直接运行）；Release 等其他配置不拷贝，发布包里没有 Lumen；
 - 在这些配置里关闭 `ENABLE_USER_SCRIPT_SANDBOXING`（Run Script 需要读取 Lumen.app）；
+- 开启了 App 沙盒的 Mac / Mac Catalyst App 若缺少 `com.apple.security.network.server` 权限，自动在这些配置里加 `ENABLE_INCOMING_NETWORK_CONNECTIONS[sdk=macosx*] = YES` 并在终端提示（采集端要监听本机端口，缺少时 Lumen 看不到 App）。不修改 `.entitlements` 文件，较旧的 Xcode 不支持这项设置，构建时会给出警告，请手动勾选 App Sandbox › Incoming Connections (Server)；
 - 在 `didFinishLaunching` / `applicationDidFinishLaunching` / SwiftUI App 的 `init` 最前面插入几行加载代码（Swift / Objective-C 自动识别），加载后自动启动采集端。
 
 所有改动都带标记，重复运行是安全的。这些改动只用于本地调试，不要提交：
@@ -111,7 +112,7 @@ Xcode 中 File → Add Package Dependencies，输入 `https://github.com/wangwan
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/wangwanjie/Lumen.git", from: "0.3.8"),
+    .package(url: "https://github.com/wangwanjie/Lumen.git", from: "0.3.9"),
 ],
 targets: [
     .target(name: "MyApp", dependencies: [
@@ -151,7 +152,7 @@ SPM 无法按配置链接依赖，Release 构建也会链接 LumenServer，但 `
 ### 3. CocoaPods（仅 Debug 配置）
 
 ```ruby
-pod 'LumenServer', :podspec => 'https://raw.githubusercontent.com/wangwanjie/Lumen/v0.3.8/LumenServer.podspec', :configurations => ['Debug']
+pod 'LumenServer', :podspec => 'https://raw.githubusercontent.com/wangwanjie/Lumen/v0.3.9/LumenServer.podspec', :configurations => ['Debug']
 ```
 
 代码同上（Swift：`#if DEBUG` 中 `import LumenServer` 并调用 `LumenServer.start()`；Objective-C：`@import LumenServer;` 后 `[LumenServer start]`）。
@@ -233,7 +234,7 @@ Swift Package Manager：添加 `https://github.com/wangwanjie/Lumen.git` 后把 
 CocoaPods（所有配置，包括 Release）：
 
 ```ruby
-pod 'LumenLite', :podspec => 'https://raw.githubusercontent.com/wangwanjie/Lumen/v0.3.8/LumenLite.podspec'
+pod 'LumenLite', :podspec => 'https://raw.githubusercontent.com/wangwanjie/Lumen/v0.3.9/LumenLite.podspec'
 ```
 
 也可以从 [Releases](https://github.com/wangwanjie/Lumen/releases/latest) 下载 `LumenLite_v<版本>.xcframework.zip`，解压后拖进工程。

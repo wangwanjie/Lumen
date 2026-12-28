@@ -24,7 +24,7 @@
   <link rel="icon" type="image/png" href="assets/icon-128.png">
   <link rel="apple-touch-icon" href="assets/AppIcon.png">
   <script type="application/ld+json">
-    {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Lumen", "url": "https://lumen.vanjay.cn/", "image": "https://lumen.vanjay.cn/assets/og.jpg", "applicationCategory": "DeveloperApplication", "operatingSystem": "macOS 14+", "softwareVersion": "0.3.8", "description": "iOS / macOS 界面调试工具：3D 分层查看视图层级，实时修改属性，内置命令行与 MCP。", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}}
+    {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Lumen", "url": "https://lumen.vanjay.cn/", "image": "https://lumen.vanjay.cn/assets/og.jpg", "applicationCategory": "DeveloperApplication", "operatingSystem": "macOS 14+", "softwareVersion": "0.3.9", "description": "iOS / macOS 界面调试工具：3D 分层查看视图层级，实时修改属性，内置命令行与 MCP。", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}}
   </script>
   <script>
     // 首屏渲染前应用外观：默认跟随系统；用户选过“浅色 / 深色 / 跟随系统”时按 localStorage 的 lumen-theme 恢复
@@ -1539,7 +1539,7 @@
       align-items: center;
       margin-top: 64px;
     }
-    #new .release-head, #v036 .release-head, #v034 .release-head, #v030a .release-head {
+    #new .release-head, #v038 .release-head, #v036 .release-head, #v034 .release-head, #v030a .release-head {
       max-width: none;
     }
     .release-head + .hl-row {
@@ -2901,7 +2901,7 @@
         <li>macOS 14 及以上</li>
         <li>Apple 公证</li>
         <li>内置自动更新</li>
-        <li><a class="mono" href="https://github.com/wangwanjie/Lumen/releases" target="_blank" rel="noopener">v0.3.8</a></li>
+        <li><a class="mono" href="https://github.com/wangwanjie/Lumen/releases" target="_blank" rel="noopener">v0.3.9</a></li>
       </ul>
 
     </div>
@@ -3320,7 +3320,7 @@
           </div>
           <div class="tab-panel" role="tabpanel" id="panel-spm" aria-labelledby="tab-spm">
             <p>Xcode 中 File → Add Package Dependencies，输入 <code>https://github.com/wangwanjie/Lumen.git</code>，把 <code>LumenServer</code> 加到 App target；或写进 <code>Package.swift</code>：</p>
-            <div class="code"><div class="code-bar"><span>Package.swift</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>.package(url: "https://github.com/wangwanjie/Lumen.git", from: "0.3.8"),
+            <div class="code"><div class="code-bar"><span>Package.swift</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>.package(url: "https://github.com/wangwanjie/Lumen.git", from: "0.3.9"),
 <span class="c">// target 依赖</span>
 .product(name: "LumenServer", package: "Lumen"),</code></pre></div>
             <p>启动时调用：</p>
@@ -3344,7 +3344,7 @@ LumenServer.start()
           </div>
           <div class="tab-panel" role="tabpanel" id="panel-pods" aria-labelledby="tab-pods" hidden>
             <p>只在 Debug 配置中集成，启动代码与 SPM 相同：</p>
-            <div class="code"><div class="code-bar"><span>Podfile</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>pod 'LumenServer', :podspec => 'https://raw.githubusercontent.com/wangwanjie/Lumen/v0.3.8/LumenServer.podspec', :configurations => ['Debug']</code></pre></div>
+            <div class="code"><div class="code-bar"><span>Podfile</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>pod 'LumenServer', :podspec => 'https://raw.githubusercontent.com/wangwanjie/Lumen/v0.3.9/LumenServer.podspec', :configurations => ['Debug']</code></pre></div>
             <div class="code"><div class="code-bar"><span>Swift</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>#if DEBUG
 import LumenServer
 LumenServer.start()   <span class="c">// Objective-C：@import LumenServer; [LumenServer start];</span>
@@ -3507,8 +3507,33 @@ lumen set 12 UIView.alpha 0.5                 <span class="c"># 运行时改属�
     </div>
   </section>
 
+  <!-- ================= 0.3.9 新特性：一键接入覆盖更多平台与稳定性修复 ================= -->
+  <section class="section release" id="new" aria-labelledby="v039-title">
+    <div class="wrap">
+      <div class="release-head">
+        <div class="section-head">
+          <h2 id="v039-title">一条命令，接入更多平台</h2>
+          <p>一键接入支持 visionOS，沙盒 Mac App 缺少的网络权限自动补上，Mac Catalyst 工程接入后可正常连接；截图更稳，白色图标还原正确。</p>
+        </div>
+        <a class="ver-link mono" href="https://github.com/wangwanjie/Lumen/releases" target="_blank" rel="noopener">0.3.9 新版本</a>
+      </div>
+      <dl class="caps caps-new" aria-label="0.3.9 改进">
+        <div class="cap"><dt>接入 visionOS</dt><dd><code>lumen_setup.py</code> 可把采集端接入 visionOS 模拟器与真机工程的 Debug 配置，<code>--remove</code> 原样撤销。</dd></div>
+        <div class="cap"><dt>沙盒权限自动补</dt><dd>开启沙盒的 Mac 与 Mac Catalyst App 缺少监听端口的权限时，自动在 Debug 配置中补上并提示，entitlements 文件保持原样。</dd></div>
+        <div class="cap"><dt>Mac Catalyst 接入修复</dt><dd>构建时选用 Mac Catalyst 版采集端拷进 App，Lumen 能正常发现并连接。</dd></div>
+        <div class="cap"><dt>问题看得见</dt><dd>遇到不支持的平台或缺少权限时，在 Xcode 中直接显示警告；watchOS target 自动跳过。</dd></div>
+        <div class="cap"><dt>白色图标还原</dt><dd>白色 SF Symbol 的单层图按原色显示，LumenLite 导出结果同步修正。</dd></div>
+        <div class="cap"><dt>截图更稳</dt><dd>App 给图层颜色属性赋了类型错误的值时，截取窗口画面不再崩溃，该颜色按未设置处理。</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ================= 更早的版本更新：默认收起，锚点跳转时自动展开 ================= -->
+  <details class="history" id="history">
+    <summary><span class="wrap"><b>更早的更新</b><span>0.3.0 到 0.3.8：对照设计稿、最近打开、事件追踪、快照对比、图片来源、悬浮工具条、Electron 与 Qt 支持、启动调试</span></span></summary>
+
   <!-- ================= 0.3.8 新特性：对照设计稿、最近打开与 LumenLite 省内存 ================= -->
-  <section class="section release" id="new" aria-labelledby="v038-title">
+  <section class="section release" id="v038" aria-labelledby="v038-title">
     <div class="wrap">
       <div class="release-head">
         <div class="section-head">
@@ -3527,10 +3552,6 @@ lumen set 12 UIView.alpha 0.5                 <span class="c"># 运行时改属�
       </dl>
     </div>
   </section>
-
-  <!-- ================= 更早的版本更新：默认收起，锚点跳转时自动展开 ================= -->
-  <details class="history" id="history">
-    <summary><span class="wrap"><b>更早的更新</b><span>0.3.0 到 0.3.6：事件追踪、快照对比、图片来源、悬浮工具条、Electron 与 Qt 支持、启动调试</span></span></summary>
 
   <!-- ================= 0.3.6 新特性：对比、事件追踪与打开更多层级文件 ================= -->
   <section class="section release" id="v036" aria-labelledby="v036-title">
@@ -3806,7 +3827,7 @@ lumen set 12 UIView.alpha 0.5                 <span class="c"># 运行时改属�
         </aside>
         <div>
           <p>iOS 12+（SPM 为 iOS 15+）与 Mac Catalyst 的 UIKit 界面。SPM 添加 <code>https://github.com/wangwanjie/Lumen.git</code> 后选 <code>LumenLite</code> 产品；CocoaPods 在所有配置中集成：</p>
-          <div class="code"><div class="code-bar"><span>Podfile</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>pod 'LumenLite', :podspec => 'https://raw.githubusercontent.com/wangwanjie/Lumen/v0.3.8/LumenLite.podspec'</code></pre></div>
+          <div class="code"><div class="code-bar"><span>Podfile</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>pod 'LumenLite', :podspec => 'https://raw.githubusercontent.com/wangwanjie/Lumen/v0.3.9/LumenLite.podspec'</code></pre></div>
           <div class="code"><div class="code-bar"><span>Swift</span><button type="button" class="copy-btn"><svg class="cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg><span>复制</span></button></div><pre><code>import LumenLite
 
 let options = LumenLite.Options()

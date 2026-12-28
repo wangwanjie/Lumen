@@ -58,7 +58,7 @@ Lumen inspects the view hierarchy of a running app and exposes the same capabili
 | Disconnect snapshot | Debug ▸ Disconnect (⌘.) disconnects on demand. When the target app quits, crashes or drops off the network, the last hierarchy, the details already read and the textures stay on screen read-only and can be saved as a `.lumen` snapshot; Lumen switches back to live once the same app reappears |
 | App Log | With “Collect logs” on (off by default; turn it on in Settings or the panel toolbar), the App Log panel shows stdout / stderr and os_log for apps started with Launch for Debugging and for apps that link LumenServer; a virtualized list keeps up with heavy logging, with text search, source and level filters, and allow / deny rules |
 | Language & appearance | The interface is available in Simplified Chinese, English and Traditional Chinese and switches in place; appearance follows the system or stays light or dark |
-| One-step setup | `python3 /Applications/Lumen.app/Contents/Resources/lumen_setup.py` adds the server to the Debug configuration of an Xcode project (iOS Simulator / device, tvOS, macOS) without touching the Podfile or Package; `--remove` reverts it exactly |
+| One-step setup | `python3 /Applications/Lumen.app/Contents/Resources/lumen_setup.py` adds the server to the Debug configuration of an Xcode project (iOS Simulator / device, tvOS, visionOS, macOS, Mac Catalyst) without touching the Podfile or Package; `--remove` reverts it exactly |
 | Zero-change injection | The Launch for Debugging window (⌘N) and `lumen launch` inject the server without touching your project into Mac apps (including Mac Catalyst), apps in the iOS Simulator, iOS app packages (run directly on Apple silicon Macs, optionally at an iPhone or iPad model's screen size) and apps on a USB-connected device; dropping an `.ipa` asks whether to run it on this Mac or on a device; apps whose signature blocks injection are re-signed as a copy; Electron / Chromium apps (including Mac App Store ones), iPad apps on Mac, apps blocked by Gatekeeper and apps that check for injection at launch are handled; system apps in the Simulator (Settings, Safari and so on) can be debugged too; the launch window has list and icon views with search; devices are signed with the Apple ID you signed in to in Xcode (a free account works) with a reminder before profiles expire, and recent launches restart in one click |
 | Platforms | Debugged apps: iOS 15+, Mac Catalyst 15+, tvOS 15+, visionOS (UIKit) and macOS 12+ (AppKit). Client: macOS 14 or later |
 
@@ -87,8 +87,9 @@ python3 /Applications/Lumen.app/Contents/Resources/lumen_setup.py
 
 The script only touches the Debug configurations of your app targets; no Podfile, Package or code changes on your side:
 
-- It appends a Run Script phase "[Lumen] Embed LumenInject" that copies the prebuilt collector for the current platform (iOS Simulator / device, tvOS, macOS) from Lumen.app into the app's Frameworks folder and re-signs it with the app's signing identity, so it runs on devices too. Release and other configurations copy nothing, so shipping builds contain no Lumen code;
+- It appends a Run Script phase "[Lumen] Embed LumenInject" that copies the prebuilt collector for the current platform (iOS Simulator / device, tvOS, visionOS, macOS, Mac Catalyst) from Lumen.app into the app's Frameworks folder and re-signs it with the app's signing identity, so it runs on devices too. Release and other configurations copy nothing, so shipping builds contain no Lumen code;
 - it sets `ENABLE_USER_SCRIPT_SANDBOXING = NO` in those configurations (the Run Script reads from Lumen.app);
+- For sandboxed Mac / Mac Catalyst apps missing the `com.apple.security.network.server` entitlement, adds `ENABLE_INCOMING_NETWORK_CONNECTIONS[sdk=macosx*] = YES` to those configurations and prints a notice (the server listens on a local port; without it Lumen cannot see the app). The `.entitlements` file is not modified. Older Xcode versions ignore this setting; the build then shows a warning, and you need to enable App Sandbox › Incoming Connections (Server) manually;
 - it inserts a few lines at the top of `didFinishLaunching` / `applicationDidFinishLaunching` / your SwiftUI `App.init` (Swift and Objective-C are detected automatically) that load the framework, which starts the collector.
 
 Every change is marked and running the script again is safe. The changes are for local debugging only; do not commit them:
@@ -108,7 +109,7 @@ In Xcode choose File → Add Package Dependencies, enter `https://github.com/wan
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/wangwanjie/Lumen.git", from: "0.3.8"),
+    .package(url: "https://github.com/wangwanjie/Lumen.git", from: "0.3.9"),
 ],
 targets: [
     .target(name: "MyApp", dependencies: [
@@ -148,7 +149,7 @@ SwiftPM links dependencies in every configuration, so Release builds still link 
 ### 3. CocoaPods (Debug only)
 
 ```ruby
-pod 'LumenServer', :podspec => 'https://raw.githubusercontent.com/wangwanjie/Lumen/v0.3.8/LumenServer.podspec', :configurations => ['Debug']
+pod 'LumenServer', :podspec => 'https://raw.githubusercontent.com/wangwanjie/Lumen/v0.3.9/LumenServer.podspec', :configurations => ['Debug']
 ```
 
 The code is the same as above (Swift: `import LumenServer` and `LumenServer.start()` inside `#if DEBUG`; Objective-C: `@import LumenServer;` then `[LumenServer start]`).
@@ -230,7 +231,7 @@ Swift Package Manager: add `https://github.com/wangwanjie/Lumen.git` and add the
 CocoaPods (all configurations, including Release):
 
 ```ruby
-pod 'LumenLite', :podspec => 'https://raw.githubusercontent.com/wangwanjie/Lumen/v0.3.8/LumenLite.podspec'
+pod 'LumenLite', :podspec => 'https://raw.githubusercontent.com/wangwanjie/Lumen/v0.3.9/LumenLite.podspec'
 ```
 
 You can also download `LumenLite_v<version>.xcframework.zip` from [Releases](https://github.com/wangwanjie/Lumen/releases/latest), unzip it and drag it into your project.
